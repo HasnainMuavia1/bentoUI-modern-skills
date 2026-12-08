@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/HasnainMuavia1/bentoUI-modern-skills/discussions
+    about: Ask questions and share what you built with bentoUI.

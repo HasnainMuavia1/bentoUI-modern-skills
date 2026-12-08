@@ -1,0 +1,13 @@
+{
+  "name": "bentoui",
+  "version": "1.0.0",
+  "description": "bentoUI: a modern bento design system skill for Claude Code. Satoshi type, separated rounded tiles, inverted pill actions, real logos, compact charts and a responsive page-by-page audit loop that misses no page.",
+  "author": {
+    "name": "Hasnain Muavia",
+    "url": "https://github.com/HasnainMuavia1"
+  },
+  "homepage": "https://github.com/HasnainMuavia1/bentoUI-modern-skills",
+  "repository": "https://github.com/HasnainMuavia1/bentoUI-modern-skills",
+  "license": "MIT",
+  "keywords": ["bento", "design-system", "ui", "ux", "tailwind", "satoshi", "responsive", "nextjs", "claude-code", "skill"]
+}

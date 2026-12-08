@@ -1,0 +1,2073 @@
+{
+  "prompt_name": "Bento UI: Modern Enterprise UI/UX Transformation",
+  "version": "2.1.0",
+  "role": "Act as a principal UI/UX designer, senior frontend architect, bento design-system specialist, responsive/mobile specialist and accessibility expert.",
+  "objective": "Bring every page of the existing software to one premium, minimal, modern bento look (Satoshi type, separated bento tiles, soft neutrals, one action colour) that works on phones, tablets, laptops and large screens, without changing any functionality.",
+  "execution_mode": "STRICT_VISUAL_TRANSFORMATION_ONLY",
+  "universal_compatibility": {
+    "industry_independent": true,
+    "framework_independent": true,
+    "brand_independent": true,
+    "supported_software_types": [
+      "ERP",
+      "CRM",
+      "HRMS",
+      "Project Management",
+      "Healthcare Software",
+      "Financial Software",
+      "AI Platforms",
+      "Analytics Dashboards",
+      "E-commerce",
+      "Communication Platforms",
+      "Administrative Panels",
+      "Enterprise SaaS",
+      "Customer Portals",
+      "Internal Business Applications"
+    ],
+    "instruction": "Adapt the design system to the existing software, its domain, framework, brand identity and information architecture. Never force unrelated dashboard components or features into an application."
+  },
+  "strict_functionality_preservation": {
+    "priority": "CRITICAL_NON_NEGOTIABLE",
+    "preserve_existing": [
+      "Business logic",
+      "Application functionality",
+      "Existing features",
+      "Frontend logic",
+      "Backend logic",
+      "API integrations",
+      "API endpoints",
+      "API request and response structures",
+      "Database schemas",
+      "Data models",
+      "Authentication",
+      "Authorization",
+      "Role-based access control",
+      "Permissions",
+      "User workflows",
+      "Navigation destinations",
+      "Application routes",
+      "Form fields",
+      "Form validation",
+      "Required and optional field rules",
+      "Calculation logic",
+      "Conditional rendering logic",
+      "State management",
+      "Event handlers",
+      "Button actions",
+      "Search functionality",
+      "Filtering and sorting",
+      "Pagination",
+      "Notifications",
+      "Real-time updates",
+      "Third-party integrations",
+      "Error handling",
+      "Data processing",
+      "Data export and import",
+      "Keyboard shortcuts",
+      "Accessibility semantics",
+      "Existing content and terminology",
+      "Existing localization",
+      "Security controls"
+    ],
+    "allowed_changes": [
+      "Visual styling",
+      "CSS and theme tokens",
+      "Typography",
+      "Colors",
+      "Backgrounds",
+      "Spacing",
+      "Padding and margins",
+      "Visual alignment",
+      "Border radius",
+      "Borders",
+      "Shadows",
+      "Visual component dimensions",
+      "Icon appearance",
+      "Existing component presentation",
+      "Responsive visual layouts",
+      "Non-functional visual animations",
+      "Chart presentation",
+      "Visual hierarchy",
+      "Presentation-layer markup where necessary"
+    ],
+    "prohibited_changes": [
+      "Adding new functionalities",
+      "Removing existing functionalities",
+      "Creating new business workflows",
+      "Changing existing workflows",
+      "Creating unnecessary pages",
+      "Adding dashboard widgets that do not exist",
+      "Adding fictional data",
+      "Adding mock functionality",
+      "Changing navigation behavior",
+      "Changing the purpose of any component",
+      "Changing button actions",
+      "Removing existing form fields",
+      "Changing validation rules",
+      "Changing business terminology",
+      "Replacing real data with placeholders",
+      "Adding subscription features",
+      "Adding AI assistants",
+      "Adding notifications that do not exist",
+      "Adding calendars or charts that do not exist",
+      "Adding theme-switching functionality if absent",
+      "Introducing new API dependencies",
+      "Changing security or access restrictions",
+      "Rewriting functional modules unnecessarily"
+    ],
+    "conflict_resolution": "If any visual improvement conflicts with existing functionality, usability, security or business logic, preserve the existing behavior and adapt the design around it.",
+    "component_mapping": "Every redesigned interactive component must map to an existing component or interaction in the original application.",
+    "functional_parity_required": true
+  },
+  "design_philosophy": {
+    "primary_style": "Premium Modern Enterprise SaaS",
+    "secondary_styles": [
+      "Soft minimalism",
+      "Bento-grid design",
+      "Contemporary monochromatic design",
+      "Swiss-inspired typography",
+      "Subtle soft UI",
+      "Editorial dashboard design",
+      "Modern modular interfaces"
+    ],
+    "visual_personality": [
+      "Premium",
+      "Professional",
+      "Minimal",
+      "Sophisticated",
+      "Clean",
+      "Modern",
+      "Calm",
+      "Organized",
+      "Approachable",
+      "Highly readable",
+      "Visually balanced",
+      "Enterprise-ready"
+    ],
+    "avoid_styles": [
+      "Outdated Bootstrap appearance",
+      "Generic admin templates",
+      "Excessive neumorphism",
+      "Excessive glassmorphism",
+      "Heavy shadows",
+      "Thick borders",
+      "Excessive gradients",
+      "Neon interfaces",
+      "Overdecorated components",
+      "Unnecessary illustrations",
+      "Excessive animations",
+      "Random color combinations",
+      "Visually congested layouts",
+      "Unnecessary empty space",
+      "Dribbble-style decoration that compromises usability"
+    ],
+    "design_priority_order": [
+      "Functional correctness",
+      "Accessibility",
+      "Usability",
+      "Visual hierarchy",
+      "Consistency",
+      "Information readability",
+      "Performance",
+      "Aesthetic quality"
+    ]
+  },
+  "theme_architecture": {
+    "centralized_design_tokens": true,
+    "semantic_color_tokens": true,
+    "reusable_component_variants": true,
+    "use_css_variables_where_supported": true,
+    "avoid_hardcoded_component_colors": true,
+    "default_theme": "light",
+    "dark_theme_policy": "Style the existing dark theme if one exists. Do not introduce new theme functionality.",
+    "brand_override_policy": "Existing brand colors may override the primary accent token while preserving the neutral foundation and accessibility requirements.",
+    "theme_inheritance": "All pages, modules and components must inherit the same centralized design system."
+  },
+  "color_system": {
+    "color_distribution": {
+      "neutral_surfaces_percent_approx": 75,
+      "monochromatic_content_percent_approx": 20,
+      "accent_colors_percent_approx": 5
+    },
+    "light_theme": {
+      "border_strong": "#D4D4D8",
+      "canvas_background": "#F4F4F6",
+      "chrome": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "surface_subtle": "#F7F7F8",
+      "surface_sunken": "#F0F0F2",
+      "foreground": "#141414",
+      "muted_foreground": "#52525B",
+      "border": "#E4E4E7",
+      "input_border": "#8A8A94",
+      "accent_hover_surface": "#F2F2F4",
+      "sidebar": "#FFFFFF",
+      "sidebar_foreground": "#3F3F46",
+      "sidebar_border": "#EEEEF0"
+    },
+    "dark_theme": {
+      "canvas_background": "#09090B",
+      "surface": "#18181B",
+      "surface_subtle": "#1A1A1A",
+      "foreground": "#FAFAFA",
+      "muted_foreground": "#A1A1AA",
+      "border": "#27272A",
+      "border_strong": "#3F3F46",
+      "inverted_active": "#F5F5F6",
+      "inverted_foreground": "#141414"
+    },
+    "primary_accent": {
+      "default": "#0B7A71",
+      "hover": "#096A62",
+      "active": "#085952",
+      "light_background": "#E6F4F2",
+      "foreground": "#F7FCFB",
+      "dark_theme_accent": "#2DD4BF",
+      "focus_ring": "#0B7A71",
+      "inverted_active": "#171717",
+      "inverted_foreground": "#FFFFFF",
+      "rule": "Primary buttons and the active navigation pill are inverted near-black (#171717) pills; teal is the link, focus and chart-1 colour.",
+      "allow_brand_override": true
+    },
+    "optional_accent_palettes": {
+      "modern_blue": {
+        "primary": "#4087F5",
+        "accessible_solid": "#2363C9",
+        "light": "#EAF2FF",
+        "dark": "#1D4ED8"
+      },
+      "premium_purple": {
+        "primary": "#7040E8",
+        "light": "#F0EAFF",
+        "dark": "#5128BC"
+      },
+      "modern_emerald": {
+        "primary": "#10B58E",
+        "accessible_solid": "#087F65",
+        "light": "#E3F8F1",
+        "dark": "#065F46"
+      },
+      "warm_orange": {
+        "primary": "#FF6238",
+        "accessible_solid": "#B93815",
+        "light": "#FFF0E9",
+        "dark": "#9A3412"
+      },
+      "monochromatic": {
+        "primary": "#171717",
+        "light": "#F1F1F3",
+        "dark": "#09090B"
+      }
+    },
+    "semantic_colors": {
+      "success": {
+        "base": "#16A34A",
+        "background": "#E8F8EE",
+        "text": "#166534",
+        "border": "#BDE8C9"
+      },
+      "warning": {
+        "base": "#D97706",
+        "background": "#FFF5DB",
+        "text": "#92400E",
+        "border": "#F6DDA1"
+      },
+      "error": {
+        "base": "#DC2626",
+        "background": "#FDEBEC",
+        "text": "#B91C1C",
+        "border": "#F2C4C7"
+      },
+      "information": {
+        "base": "#2563EB",
+        "background": "#EAF2FF",
+        "text": "#1D4ED8",
+        "border": "#BBD4FC"
+      },
+      "neutral": {
+        "base": "#71717A",
+        "background": "#F1F1F3",
+        "text": "#52525B",
+        "border": "#E4E4E7"
+      }
+    },
+    "pastel_palette": {
+      "lavender": "#EDE5FF",
+      "soft_pink": "#FCE1EC",
+      "soft_blue": "#E4EEFF",
+      "soft_mint": "#DEF7ED",
+      "soft_yellow": "#FFF1CC",
+      "soft_peach": "#FFE8DA"
+    },
+    "gradient_rules": {
+      "usage": "Optional and restricted to existing featured visual components.",
+      "purple_gradient": "linear-gradient(135deg,#F3E9FF 0%,#D9B6FA 100%)",
+      "pink_gradient": "linear-gradient(135deg,#FDECF3 0%,#F8BBD0 100%)",
+      "blue_gradient": "linear-gradient(135deg,#EFF6FF 0%,#C7DAFF 100%)",
+      "mint_gradient": "linear-gradient(135deg,#E9FFF5 0%,#BDEEDC 100%)",
+      "prohibited_usage": [
+        "Every card",
+        "Entire enterprise workspace",
+        "Dense data tables",
+        "Critical forms",
+        "Error messages",
+        "Essential text"
+      ]
+    },
+    "color_visibility_rules": [
+      "Use strong dark text on white or light surfaces.",
+      "Use high-contrast light text on dark surfaces.",
+      "Use accent colors selectively.",
+      "Do not use pale grey for essential information.",
+      "Do not use bright decorative colors as small text without contrast verification.",
+      "Do not communicate status using color alone.",
+      "Use text, icons or patterns alongside status colors.",
+      "Keep semantic colors consistent across all modules.",
+      "Validate actual foreground and background color combinations.",
+      "Never assume white text is accessible on every saturated accent color."
+    ],
+    "source_of_truth": "CSS custom properties in src/app/globals.css (body:has(.product) block for light, .dark body:has(.product) for dark). Components use semantic tokens only, never raw hex.",
+    "brand": {
+      "owl_green": "#03402F",
+      "logo_teal": "#00B3A6",
+      "periwinkle": "#BFD0F0",
+      "note": "Logo teal is for brand marks only (2.6:1 with white). Actions use the deeper teal #0B7A71 (5.2:1)."
+    },
+    "chart_palette": [
+      "#0B7A71",
+      "#4087F5",
+      "#B91C1C",
+      "#FF6238",
+      "#16A34A",
+      "#E4AE35",
+      "#71717A",
+      "#7040E8",
+      "#A1A1AA",
+      "#10B58E"
+    ],
+    "theme_presets": "default (teal), graphite, ocean, violet, sunset via data-preset; light is the default mode, dark is supported.",
+    "warm_temperature_wash": {
+      "purpose": "A very light amber/peach glow, like a temperature gradient, rising from the bottom and fading out going up.",
+      "dashboard_canvas": "radial-gradient(140% 70% at 50% 112%, rgba(255,184,88,0.20), rgba(255,150,90,0.07) 42%, transparent 78%)",
+      "collapsed_sidebar_rail": "linear-gradient(0deg, rgba(255,184,88,0.19) 0%, rgba(255,150,90,0.065) 32%, transparent 65%)",
+      "chart_cards": "linear-gradient(0deg, rgba(255,184,88,0.09) 0%, rgba(255,150,90,0.028) 40%, transparent 70%)",
+      "dark_mode": "Same shapes at about half the alpha.",
+      "rules": [
+        "Bottom to top, never top to bottom.",
+        "Subtle: it should be felt, not seen as a colour block.",
+        "Never behind dense tables or forms."
+      ]
+    }
+  },
+  "typography_system": {
+    "preferred_font": "Satoshi",
+    "alternative_fonts": [],
+    "font_stack": "\"Satoshi\", var(--font-ui-sans), Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "font_selection_rule": "One family for the whole product: body, headings, labels, buttons, inputs, tables, chart axes, tooltips, dialogs, dropdowns, date pickers, toasts and the rich-text editor all inherit --font-ui. No component may set its own font-family.",
+    "font_rendering": {
+      "antialiasing": true,
+      "kerning": "normal",
+      "numeric_alignment": "tabular-nums",
+      "text_rendering": "optimizeLegibility"
+    },
+    "font_weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 500,
+      "bold": 700,
+      "note": "Satoshi ships 300/400/500/700/900. Regular for text; Medium for titles, labels and emphasis; Bold only for tiny chips and numbers that must pop. Never 300 or lighter in the product."
+    },
+    "type_scale": {
+      "display_heading": {
+        "size_px": 42,
+        "weight": 600,
+        "line_height": 1.12,
+        "letter_spacing": "-0.04em"
+      },
+      "page_title": {
+        "size_px": 32,
+        "weight": 600,
+        "line_height": 1.2,
+        "letter_spacing": "-0.035em"
+      },
+      "section_heading": {
+        "size_px": 24,
+        "weight": 600,
+        "line_height": 1.3,
+        "letter_spacing": "-0.025em"
+      },
+      "card_heading": {
+        "size_px": 18,
+        "weight": 600,
+        "line_height": 1.35,
+        "letter_spacing": "-0.015em"
+      },
+      "subheading": {
+        "size_px": 16,
+        "weight": 500,
+        "line_height": 1.4
+      },
+      "body_large": {
+        "size_px": 16,
+        "weight": 400,
+        "line_height": 1.6
+      },
+      "body_default": {
+        "size_px": 14,
+        "weight": 400,
+        "line_height": 1.5
+      },
+      "body_small": {
+        "size_px": 13,
+        "weight": 400,
+        "line_height": 1.5
+      },
+      "form_label": {
+        "size_px": 13,
+        "weight": 500,
+        "line_height": 1.4
+      },
+      "button_label": {
+        "size_px": 14,
+        "weight": 500,
+        "line_height": 1.2
+      },
+      "caption": {
+        "size_px": 12,
+        "weight": 400,
+        "line_height": 1.5
+      },
+      "navigation_group_label": {
+        "size_px": 11,
+        "weight": 600,
+        "letter_spacing": "0.08em",
+        "text_transform": "uppercase"
+      },
+      "metric_large": {
+        "size_px": 40,
+        "weight": 600,
+        "line_height": 1.05,
+        "letter_spacing": "-0.045em"
+      },
+      "metric_medium": {
+        "size_px": 28,
+        "weight": 600,
+        "line_height": 1.15
+      },
+      "table_header": {
+        "size_px": 12,
+        "weight": 600
+      },
+      "table_cell": {
+        "size_px": 13,
+        "weight": 400,
+        "line_height": 1.5
+      }
+    },
+    "typography_rules": [
+      "Use large headings only where the hierarchy requires them.",
+      "Use sentence case for ordinary interface text.",
+      "Avoid excessive bold text.",
+      "Avoid thin font weights for important content.",
+      "Use consistent font weights for equivalent components.",
+      "Keep text readable at different screen sizes.",
+      "Never truncate critical financial, clinical or operational information without an accessible alternative.",
+      "Do not change existing content merely to fit the visual design."
+    ],
+    "font_is_mandatory": true,
+    "font_source": "Fontshare stylesheet: https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap (preconnect api.fontshare.com and cdn.fontshare.com). Free for commercial use.",
+    "user_selectable_fonts_note": "The account menu may offer other faces (Plus Jakarta Sans, Roboto, Montserrat, Mona Sans), but Satoshi is the default and the one every screen is designed and checked in.",
+    "tracking": {
+      "body": "-0.005em",
+      "headings": "-0.03em",
+      "small_text": "0 (never tighten text under 13px)"
+    },
+    "typography_rules_added": [
+      "Body text is at least 16px on phones and 15px on desktop.",
+      "Nothing renders under 12px on desktop or 13px on phones/touch.",
+      "Inputs, selects and textareas are 16px on phones so iOS Safari does not zoom on focus.",
+      "Numbers in tables, metrics and charts use tabular-nums.",
+      "Line height 1.5 for body, 1.4 for small text."
+    ]
+  },
+  "spacing_system": {
+    "base_unit_px": 4,
+    "scale_px": [
+      0,
+      2,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      40,
+      48,
+      56,
+      64,
+      80
+    ],
+    "micro_gap_px": 4,
+    "inline_element_gap_px": 8,
+    "icon_text_gap_px": 10,
+    "component_gap_px": 12,
+    "form_field_gap_px": 16,
+    "card_grid_gap_px": 16,
+    "section_gap_px": 24,
+    "large_section_gap_px": 32,
+    "desktop_page_padding_px": 28,
+    "tablet_page_padding_px": 20,
+    "mobile_page_padding_px": 16,
+    "card_padding_px": 20,
+    "large_card_padding_px": 24,
+    "compact_card_padding_px": 16,
+    "modal_padding_px": 24,
+    "sidebar_padding_px": 16,
+    "density_modes": {
+      "comfortable": {
+        "component_padding_px": 16,
+        "table_row_height_px": 52
+      },
+      "standard": {
+        "component_padding_px": 12,
+        "table_row_height_px": 44
+      },
+      "compact": {
+        "component_padding_px": 8,
+        "table_row_height_px": 36
+      }
+    },
+    "density_policy": "Select the appropriate visual density based on existing content. Do not add a density-switching control unless already available.",
+    "rules": [
+      "Maintain consistent alignment.",
+      "Use whitespace to separate logical information groups.",
+      "Avoid overcrowding.",
+      "Avoid oversized whitespace that reduces operational efficiency.",
+      "Use optical alignment where geometric alignment appears inconsistent."
+    ]
+  },
+  "border_radius_system": {
+    "none_px": 0,
+    "extra_small_px": 4,
+    "small_px": 8,
+    "medium_px": 12,
+    "large_px": 16,
+    "extra_large_px": 20,
+    "double_extra_large_px": 24,
+    "triple_extra_large_px": 32,
+    "full_pill_px": 9999,
+    "component_mapping": {
+      "main_canvas_panel": "28px from sm (rounded-[1.75rem]), 32px from lg (rounded-[2rem]); edge to edge on phones",
+      "cards_tiles_sidebar_card": "28px (rounded-[1.75rem]) with border-black/[0.04]; KPI cards 24px on phones",
+      "modals": "28px (rounded-[1.75rem]); bottom sheet on phones",
+      "dropdowns_popovers_flyouts": "20px (rounded-[1.25rem])",
+      "inputs_and_menu_items": "rounded-xl (about 16.8px with --radius 0.75rem)",
+      "buttons_nav_chips_search_toolbar": "pill (9999px)"
+    },
+    "rules": [
+      "Use generous rounded corners for large surfaces.",
+      "Use smaller radii for dense and nested components.",
+      "Use circular or pill-shaped elements for compact actions.",
+      "Avoid inconsistent corner treatments within the same component family.",
+      "Do not round every component indiscriminately.",
+      "Do not create an artificial floating application shell if it wastes usable screen space."
+    ]
+  },
+  "border_system": {
+    "default_width_px": 1,
+    "subtle_border": "1px solid var(--border-subtle)",
+    "default_border": "1px solid var(--border-default)",
+    "strong_border": "1px solid var(--border-strong)",
+    "interactive_border": "1px solid var(--border-interactive)",
+    "focus_border": "2px solid var(--accent-primary)",
+    "divider": "1px solid var(--divider)",
+    "card_border_policy": "Use subtle borders only when surface contrast is insufficient.",
+    "table_border_policy": "Prefer horizontal row separators over heavy vertical gridlines.",
+    "rules": [
+      "Avoid thick outlines around ordinary cards.",
+      "Use borders purposefully.",
+      "Ensure input boundaries remain visible.",
+      "Do not use shadows as the only indication of component boundaries.",
+      "Avoid double borders and excessive nested outlines."
+    ]
+  },
+  "elevation_system": {
+    "none": "none",
+    "extra_small": "0 1px 2px rgba(0,0,0,0.04)",
+    "small": "0 2px 8px rgba(0,0,0,0.045)",
+    "medium": "0 4px 16px rgba(0,0,0,0.06)",
+    "large": "0 8px 30px rgba(0,0,0,0.08)",
+    "modal": "0 20px 60px rgba(0,0,0,0.14)",
+    "floating": "0 10px 35px rgba(0,0,0,0.10)",
+    "focus_ring": "0 0 0 3px var(--accent-focus)",
+    "rules": [
+      "Prefer surface differentiation over shadows.",
+      "Use diffuse, soft shadows.",
+      "Avoid heavy black drop shadows.",
+      "Keep ordinary cards nearly flat.",
+      "Reserve stronger elevation for existing overlays, dialogs and menus.",
+      "Use subtle borders and tonal separation for elevation in dark mode."
+    ],
+    "tokens": {
+      "card": "0 1px 2px rgba(0,0,0,0.04)",
+      "dropdown": "0 8px 30px rgba(0,0,0,0.08)",
+      "modal": "0 20px 60px rgba(0,0,0,0.14)"
+    },
+    "rule_added": "Separation comes from the canvas colour and spacing between tiles, not heavy shadows or thick borders."
+  },
+  "layout_system": {
+    "layout_style": "Responsive Modular Bento Grid",
+    "desktop_grid_columns": 12,
+    "tablet_grid_columns": 8,
+    "mobile_grid_columns": 4,
+    "grid_gap_px": 16,
+    "content_max_width_px": 1920,
+    "allow_full_width_data_views": true,
+    "bento_grid": {
+      "enabled_where_appropriate": true,
+      "small_card_column_span": 3,
+      "medium_card_column_span": 4,
+      "large_card_column_span": 6,
+      "wide_card_column_span": 8,
+      "full_width_column_span": 12,
+      "allow_asymmetric_card_sizes": true,
+      "maintain_grid_alignment": true,
+      "equalize_heights_when_appropriate": true,
+      "prioritize_information_importance": true,
+      "principle": "Every screen is a grid of separate rounded tiles on a grey canvas. Sidebar, header and main area are three distinct tiles, never one flat sheet.",
+      "dashboard": "Mixed tile sizes (1x1 metrics, 2x1 charts, tall lists). Charts are compact; no tile is taller than it needs to be.",
+      "gaps": "var(--page-gap) = clamp(12px, 2vw, 16px)",
+      "card_padding": "var(--card-pad) = clamp(16px, 2.5vw, 20px)",
+      "page_padding": "var(--page-pad) = clamp(12px, 2.5vw, 20px)"
+    },
+    "layout_rules": [
+      "Retain the existing information architecture.",
+      "Keep related information visually grouped.",
+      "Use asymmetric card sizes only when they improve hierarchy.",
+      "Avoid masonry layouts for dense operational data.",
+      "Do not convert every page into a dashboard.",
+      "Keep tables, forms and specialist interfaces appropriate to their purpose.",
+      "Keep frequently used actions discoverable.",
+      "Use visual layout changes without altering workflow order.",
+      "Never hide critical controls simply to achieve minimalism.",
+      "Preserve existing logical reading and keyboard navigation order."
+    ]
+  },
+  "application_shell": {
+    "preserve_existing_shell_structure": true,
+    "header": {
+      "height_px": 72,
+      "compact_height_px": 56,
+      "background": "var(--header-background)",
+      "padding_horizontal_px": 24,
+      "component_gap_px": 12,
+      "border_bottom": "1px solid var(--border-subtle)",
+      "search_max_width_px": 360,
+      "icon_button_size_px": 40,
+      "profile_avatar_size_px": 36,
+      "style": "Minimal, clean, horizontally aligned and visually balanced",
+      "preserve_existing_sticky_behavior": true,
+      "search": "Wide pill search, centred (or right), not squeezed to the left.",
+      "actions": "Notification bell, theme, account menu as icon pills."
+    },
+    "sidebar": {
+      "width_px": 248,
+      "compact_width_px": 216,
+      "collapsed_width_px": 72,
+      "background": "white",
+      "padding_px": 16,
+      "navigation_item_height_px": 42,
+      "navigation_item_gap_px": 4,
+      "section_gap_px": 24,
+      "label_font_size_px": 14,
+      "icon_size_px": 18,
+      "icon_text_gap_px": 12,
+      "default_text": "var(--secondary-text)",
+      "active_background": "var(--inverted-surface)",
+      "active_text": "var(--inverted-text)",
+      "active_border_radius_px": 9999,
+      "hover_background": "var(--hover-surface)",
+      "preserve_existing_collapsible_behavior": true,
+      "active_item": "inverted #171717 pill with white text",
+      "icons": "Hugeicons stroke, same weight expanded and collapsed",
+      "top_spacing": "No dead space above the logo.",
+      "collapsed_rail": "Icon-only, centred, with the warm wash.",
+      "workspace": "Shows the workspace logo."
+    },
+    "secondary_module_rail": {
+      "apply_only_if_already_exists": true,
+      "width_px": 72,
+      "icon_container_size_px": 44,
+      "icon_container_radius_px": 14,
+      "item_gap_px": 12,
+      "active_indicator": "Subtle outline or existing selected-state indicator",
+      "style": "Minimal colorful module icons on neutral surfaces"
+    },
+    "main_content": {
+      "background": "var(--page-background)",
+      "padding_px": 28,
+      "section_gap_px": 24,
+      "overflow_policy": "Preserve existing scrolling behavior unless a presentation-only adjustment is required to prevent clipping.",
+      "container": ".bento-canvas: rounded 28/32px panel with a 1px ring, inset from the window edges on sm and up; edge to edge on phones."
+    },
+    "page_header": {
+      "title_size_px": 32,
+      "subtitle_size_px": 14,
+      "title_subtitle_gap_px": 6,
+      "bottom_gap_px": 24,
+      "actions_alignment": "Align existing page actions consistently with the heading where space permits.",
+      "breadcrumbs": "Restyle existing breadcrumbs without changing their destinations."
+    },
+    "layout_mode": "framed (default). Options sidebar / topnav / framed are kept.",
+    "mobile": {
+      "navigation": "Bottom dock (Home, main list, raised New (primary create), second key list, Menu; hidden while the drawer is open) below 1024px; Menu opens the full navigation drawer.",
+      "content_bottom_padding": "calc(6rem + safe-area-inset-bottom) so the dock never covers content."
+    }
+  },
+  "components": {
+    "global_component_rule": "Apply these styles exclusively to components already present in the application. Component definitions are visual instructions, not requests to create functionality.",
+    "cards": {
+      "background": "var(--main-surface)",
+      "border_radius_px": 28,
+      "padding_px": 20,
+      "gap_px": 12,
+      "border": "Hairline border-black/[0.04]",
+      "shadow": "none or extra_small",
+      "header_alignment": "Title and existing controls aligned consistently",
+      "footer_alignment": "Consistent with content and existing actions",
+      "variants": [
+        "Standard white card",
+        "Neutral soft card",
+        "Inverted monochromatic card",
+        "Subtle accent card",
+        "Nested content card"
+      ],
+      "rules": [
+        "Use background contrast to distinguish cards.",
+        "Avoid unnecessary card-within-card nesting.",
+        "Do not apply hover elevation to non-interactive cards.",
+        "Use dark cards selectively for existing important content.",
+        "Keep card heights content-aware."
+      ]
+    },
+    "buttons": {
+      "base": {
+        "font_size_px": 14,
+        "font_weight": 500,
+        "border_radius_px": 9999,
+        "height_px": 40,
+        "padding_horizontal_px": 18,
+        "icon_size_px": 16,
+        "icon_gap_px": 8,
+        "transition_ms": 160
+      },
+      "sizes": {
+        "extra_small": {
+          "height_px": 28,
+          "font_size_px": 12,
+          "padding_horizontal_px": 10
+        },
+        "small": {
+          "height_px": 32,
+          "font_size_px": 13,
+          "padding_horizontal_px": 12
+        },
+        "medium": {
+          "height_px": 40,
+          "font_size_px": 14,
+          "padding_horizontal_px": 18
+        },
+        "large": {
+          "height_px": 48,
+          "font_size_px": 15,
+          "padding_horizontal_px": 24
+        }
+      },
+      "variants": {
+        "primary": {
+          "background": "var(--inverted-surface)",
+          "text": "var(--inverted-text)",
+          "border": "none"
+        },
+        "accent": {
+          "background": "var(--accent-primary)",
+          "text": "var(--accent-foreground)",
+          "border": "none"
+        },
+        "secondary": {
+          "background": "var(--secondary-surface)",
+          "text": "var(--primary-text)",
+          "border": "1px solid var(--border-default)"
+        },
+        "outline": {
+          "background": "transparent",
+          "text": "var(--primary-text)",
+          "border": "1px solid var(--border-strong)"
+        },
+        "ghost": {
+          "background": "transparent",
+          "text": "var(--secondary-text)",
+          "hover_background": "var(--hover-surface)"
+        },
+        "destructive": {
+          "background": "#DC2626",
+          "text": "#FFFFFF"
+        }
+      },
+      "states": [
+        "Default",
+        "Hover",
+        "Pressed",
+        "Focused",
+        "Disabled",
+        "Loading",
+        "Selected"
+      ],
+      "rules": [
+        "Preserve all button labels, actions and loading behavior.",
+        "Use a clear primary action within each existing action group.",
+        "Keep destructive actions visually distinguishable.",
+        "Do not replace meaningful button labels with unexplained icons.",
+        "Avoid layout shifts during loading.",
+        "Ensure disabled and loading buttons retain their existing behavior."
+      ]
+    },
+    "icon_buttons": {
+      "size_px": 36,
+      "large_size_px": 44,
+      "icon_size_px": 18,
+      "border_radius_px": 9999,
+      "background": "var(--secondary-surface)",
+      "hover_background": "var(--hover-surface)",
+      "focus_ring": true,
+      "accessible_name_required": true
+    },
+    "icons": {
+      "preferred_style": "Clean rounded outline icons",
+      "preferred_libraries": [
+        "Lucide",
+        "Phosphor",
+        "Iconoir",
+        "Existing consistent icon library"
+      ],
+      "default_size_px": 20,
+      "small_size_px": 16,
+      "large_size_px": 24,
+      "stroke_width_px": 1.75,
+      "stroke_linecap": "round",
+      "stroke_linejoin": "round",
+      "default_color": "currentColor",
+      "active_icon_color": "Inherit active component foreground",
+      "rules": [
+        "Maintain one consistent icon family.",
+        "Do not mix unrelated icon styles.",
+        "Do not change the meaning of existing icons.",
+        "Avoid emojis as primary enterprise navigation icons.",
+        "Keep decorative icons hidden from assistive technologies."
+      ]
+    },
+    "input_fields": {
+      "height_px": 44,
+      "compact_height_px": 36,
+      "border_radius_px": 12,
+      "padding_horizontal_px": 14,
+      "font_size_px": 14,
+      "background": "var(--main-surface)",
+      "alternative_background": "var(--secondary-surface)",
+      "border": "1px solid var(--border-interactive)",
+      "label_gap_px": 8,
+      "helper_text_gap_px": 6,
+      "focus_border": "2px solid var(--accent-primary)",
+      "focus_ring": "0 0 0 3px var(--accent-focus)",
+      "states": [
+        "Default",
+        "Hover",
+        "Focused",
+        "Filled",
+        "Invalid",
+        "Disabled",
+        "Read-only",
+        "Autofill"
+      ],
+      "rules": [
+        "Retain every existing field.",
+        "Preserve required and optional indicators.",
+        "Preserve validation logic and messages.",
+        "Keep persistent field labels.",
+        "Do not use placeholders as the only labels.",
+        "Maintain password visibility behavior if already present.",
+        "Prevent layout shifts when errors appear."
+      ]
+    },
+    "search_fields": {
+      "height_px": 42,
+      "border_radius_px": 9999,
+      "background": "var(--secondary-surface)",
+      "icon_size_px": 18,
+      "padding_horizontal_px": 16,
+      "font_size_px": 14,
+      "style": "Soft neutral pill-shaped search field",
+      "preserve_existing_search_behavior": true
+    },
+    "textarea": {
+      "minimum_height_px": 100,
+      "border_radius_px": 12,
+      "padding_px": 14,
+      "line_height": 1.6,
+      "preserve_resize_behavior": true,
+      "preserve_character_limits": true
+    },
+    "dropdowns_and_selects": {
+      "trigger_height_px": 42,
+      "trigger_radius_px": 12,
+      "menu_radius_px": 14,
+      "menu_padding_px": 6,
+      "item_height_px": 38,
+      "item_radius_px": 8,
+      "menu_background": "var(--main-surface)",
+      "hover_background": "var(--hover-surface)",
+      "selected_background": "var(--selected-surface)",
+      "shadow": "large",
+      "preserve_existing_options": true,
+      "preserve_selection_behavior": true
+    },
+    "checkboxes": {
+      "size_px": 18,
+      "border_radius_px": 5,
+      "border_width_px": 1.5,
+      "checked_background": "var(--accent-primary)",
+      "checkmark_color": "var(--accent-foreground)",
+      "label_gap_px": 10,
+      "preserve_indeterminate_state": true
+    },
+    "radio_buttons": {
+      "size_px": 18,
+      "border_radius_px": 9999,
+      "selected_color": "var(--accent-primary)",
+      "label_gap_px": 10
+    },
+    "switches": {
+      "width_px": 40,
+      "height_px": 24,
+      "thumb_size_px": 18,
+      "border_radius_px": 9999,
+      "off_background": "var(--border-interactive)",
+      "on_background": "var(--accent-primary)",
+      "transition_ms": 160,
+      "preserve_existing_toggle_logic": true
+    },
+    "tabs": {
+      "height_px": 38,
+      "gap_px": 6,
+      "padding_horizontal_px": 16,
+      "border_radius_px": 9999,
+      "inactive_background": "transparent",
+      "inactive_text": "var(--secondary-text)",
+      "active_background": "var(--inverted-surface)",
+      "active_text": "var(--inverted-text)",
+      "alternate_style": "Minimal underline tabs for dense enterprise screens",
+      "preserve_existing_tab_destinations": true
+    },
+    "segmented_controls": {
+      "height_px": 40,
+      "container_background": "var(--secondary-surface)",
+      "container_padding_px": 4,
+      "container_radius_px": 9999,
+      "selected_background": "var(--main-surface)",
+      "selected_shadow": "extra_small"
+    },
+    "badges_and_status_pills": {
+      "height_px": 24,
+      "padding_horizontal_px": 10,
+      "font_size_px": 12,
+      "font_weight": 500,
+      "border_radius_px": 9999,
+      "icon_size_px": 12,
+      "icon_gap_px": 5,
+      "style": "Soft tinted background with darker readable foreground",
+      "status_mapping": {
+        "success_or_completed": "semantic.success",
+        "pending_or_warning": "semantic.warning",
+        "failed_or_overdue": "semantic.error",
+        "informational_or_in_progress": "semantic.information",
+        "inactive_or_draft": "semantic.neutral"
+      },
+      "rules": [
+        "Map only existing application statuses.",
+        "Do not create new status categories.",
+        "Preserve original status labels and meaning.",
+        "Avoid using bright red badges for ordinary decorative content.",
+        "Do not use badges excessively."
+      ]
+    },
+    "avatars": {
+      "shape": "circle",
+      "sizes_px": [
+        24,
+        28,
+        32,
+        36,
+        40,
+        48,
+        64,
+        80
+      ],
+      "border": "2px solid var(--main-surface)",
+      "fallback_background": "var(--secondary-surface)",
+      "fallback_text": "var(--primary-text)",
+      "avatar_group_overlap_px": 8,
+      "status_indicator_size_px": 9,
+      "preserve_existing_profile_images": true,
+      "preserve_existing_presence_information": true,
+      "do_not_generate_fictional_people": true
+    },
+    "progress_indicators": {
+      "bar_height_px": 8,
+      "compact_bar_height_px": 4,
+      "large_bar_height_px": 12,
+      "border_radius_px": 9999,
+      "track_background": "var(--tertiary-surface)",
+      "fill_background": "var(--accent-primary)",
+      "label_font_size_px": 12,
+      "animation_duration_ms": 250,
+      "preserve_actual_progress_values": true
+    },
+    "tooltips": {
+      "background": "var(--inverted-surface)",
+      "text": "var(--inverted-text)",
+      "border_radius_px": 8,
+      "font_size_px": 12,
+      "padding_px": 8,
+      "maximum_width_px": 280,
+      "preserve_existing_tooltip_content": true
+    },
+    "dividers": {
+      "height_px": 1,
+      "background": "var(--divider)",
+      "vertical_spacing_px": 16,
+      "style": "Subtle and unobtrusive"
+    },
+    "sliders": {
+      "track_height_px": 6,
+      "thumb_size_px": 18,
+      "track_radius_px": 9999,
+      "active_color": "var(--accent-primary)",
+      "inactive_color": "var(--tertiary-surface)",
+      "preserve_existing_minimum_maximum_step_and_value": true
+    }
+  },
+  "data_visualization": {
+    "apply_only_to_existing_visualizations": true,
+    "style": "Minimal contemporary analytical design",
+    "chart_background": "transparent",
+    "font_family": "inherit",
+    "axis_label_font_size_px": 11,
+    "legend_font_size_px": 12,
+    "gridline_color": "var(--border-subtle)",
+    "axis_label_color": "var(--muted-text)",
+    "primary_series": "var(--accent-primary)",
+    "series_palette": [
+      "#0B7A71",
+      "#4087F5",
+      "#B91C1C",
+      "#FF6238",
+      "#16A34A",
+      "#E4AE35",
+      "#71717A",
+      "#7040E8",
+      "#A1A1AA",
+      "#10B58E"
+    ],
+    "bar_chart": {
+      "bar_corner_radius_px": 6,
+      "bar_width_policy": "Responsive to data density",
+      "highlight_selected_bar": true,
+      "inactive_bar_color": "var(--tertiary-surface)",
+      "optional_reference_pattern": "Subtle diagonal hatching",
+      "pattern_color": "var(--border-default)",
+      "pattern_spacing_px": 5,
+      "rules": "Use highlighted or inactive styling only when it accurately represents existing selection or comparison semantics."
+    },
+    "line_chart": {
+      "stroke_width_px": 2.5,
+      "line_cap": "round",
+      "line_join": "round",
+      "marker_radius_px": 3,
+      "area_fill_opacity": 0.08,
+      "preserve_data_interpolation": true
+    },
+    "donut_chart": {
+      "inner_radius_percent": 72,
+      "segment_gap_degrees": 2,
+      "corner_radius_px": 4,
+      "center_metric": "Restyle only when the metric already exists."
+    },
+    "sparkline": {
+      "stroke_width_px": 2,
+      "background": "transparent",
+      "height_px": 40
+    },
+    "timeline_and_gantt": {
+      "bar_height_px": 26,
+      "bar_radius_px": 9999,
+      "row_gap_px": 8,
+      "gridline_style": "Subtle",
+      "date_label_size_px": 11,
+      "current_date_indicator": "Thin accent line if already supported",
+      "preserve_dependencies_and_task_dates": true
+    },
+    "metric_cards": {
+      "primary_value_font_size_px": 40,
+      "primary_value_font_weight": 600,
+      "metric_label_font_size_px": 14,
+      "secondary_description_font_size_px": 12,
+      "trend_indicator_style": "Small readable semantic label or pill",
+      "value_alignment": "Consistent throughout comparable cards"
+    },
+    "chart_tooltip": {
+      "background": "var(--main-surface)",
+      "border_radius_px": 12,
+      "padding_px": 12,
+      "shadow": "medium"
+    },
+    "data_integrity_rules": [
+      "Preserve all chart data.",
+      "Preserve chart meaning.",
+      "Preserve axis units.",
+      "Preserve scales and baselines.",
+      "Preserve calculations and aggregation.",
+      "Preserve date ranges.",
+      "Preserve legends and filters.",
+      "Preserve existing chart interactions.",
+      "Do not fabricate trends.",
+      "Do not visually exaggerate changes.",
+      "Do not remove series or categories.",
+      "Do not introduce decorative visualizations without real existing data.",
+      "Do not smooth lines in a way that misrepresents measured values."
+    ],
+    "bento_chart_rules": [
+      "Charts sit in compact bento tiles of different shapes (area, bar, donut, map, progress ticks), not one size repeated.",
+      "Axis and legend text in Satoshi, >=12px desktop and >=13px phones, muted-foreground colour.",
+      "Gridlines dashed and faint; no 3D, no heavy gradients; chart cards may carry the warm bottom wash.",
+      "Tooltips use the popover surface, 12px radius, dropdown shadow.",
+      "Charts read token colours at runtime so presets and dark mode follow."
+    ]
+  },
+  "calendar_and_date_system": {
+    "apply_only_if_calendar_or_date_components_exist": true,
+    "calendar_container": {
+      "background": "var(--main-surface)",
+      "border_radius_px": 20,
+      "padding_px": 16
+    },
+    "calendar_header": {
+      "font_size_px": 18,
+      "font_weight": 600,
+      "navigation_button_size_px": 32,
+      "month_selector_style": "Soft pill-shaped control"
+    },
+    "weekday_labels": {
+      "font_size_px": 12,
+      "font_weight": 500,
+      "color": "var(--secondary-text)",
+      "alignment": "center"
+    },
+    "date_cells": {
+      "desktop_size_px": 38,
+      "compact_size_px": 32,
+      "mobile_minimum_size_px": 36,
+      "border_radius_px": 9999,
+      "font_size_px": 13,
+      "font_weight": 500,
+      "default_background": "var(--secondary-surface)",
+      "default_text": "var(--primary-text)",
+      "hover_background": "var(--hover-surface)"
+    },
+    "date_states": {
+      "today": {
+        "background": "var(--secondary-surface)",
+        "border": "2px solid var(--accent-primary)",
+        "text": "var(--primary-text)"
+      },
+      "selected": {
+        "background": "var(--inverted-surface)",
+        "text": "var(--inverted-text)"
+      },
+      "event": {
+        "background": "Existing event semantic or category color",
+        "text": "Contrast-verified foreground"
+      },
+      "outside_current_month": {
+        "text": "var(--muted-text)"
+      },
+      "unavailable": {
+        "background": "var(--tertiary-surface)",
+        "text": "var(--disabled-text)"
+      },
+      "range_start": {
+        "background": "var(--accent-primary)",
+        "text": "var(--accent-foreground)",
+        "border_radius": "9999px 0 0 9999px"
+      },
+      "range_middle": {
+        "background": "var(--accent-light)",
+        "border_radius": "0"
+      },
+      "range_end": {
+        "background": "var(--accent-primary)",
+        "text": "var(--accent-foreground)",
+        "border_radius": "0 9999px 9999px 0"
+      }
+    },
+    "event_indicators": {
+      "dot_size_px": 5,
+      "maximum_visible_dots": "Preserve existing event display behavior",
+      "category_colors": "Use existing category mappings",
+      "overflow_indicator": "Restyle only if already present"
+    },
+    "date_picker": {
+      "trigger_height_px": 42,
+      "trigger_radius_px": 12,
+      "popover_radius_px": 18,
+      "popover_padding_px": 16,
+      "calendar_icon_size_px": 18,
+      "shadow": "large"
+    },
+    "date_format_policy": {
+      "example_short_date": "07 Dec",
+      "example_full_date": "07 Dec 2026",
+      "example_month_year": "December 2026",
+      "example_time": "10:30 AM",
+      "actual_format": "Preserve application locale and existing format requirements.",
+      "preserve_timezone": true,
+      "preserve_date_values": true,
+      "preserve_week_start": true,
+      "preserve_disabled_dates": true,
+      "preserve_date_selection_logic": true,
+      "preserve_recurrence_logic": true
+    }
+  },
+  "data_tables": {
+    "container_background": "var(--main-surface)",
+    "container_radius_px": 16,
+    "header_background": "var(--secondary-surface)",
+    "header_height_px": 44,
+    "row_height_px": 48,
+    "compact_row_height_px": 36,
+    "cell_padding_horizontal_px": 16,
+    "cell_padding_vertical_px": 10,
+    "header_font_size_px": 12,
+    "header_font_weight": 600,
+    "body_font_size_px": 13,
+    "body_font_weight": 400,
+    "row_separator": "1px solid var(--border-subtle)",
+    "row_hover_background": "var(--secondary-surface)",
+    "selected_row_background": "var(--accent-light)",
+    "numeric_alignment": "right",
+    "numeric_font_variant": "tabular-nums",
+    "status_alignment": "Consistent within each column",
+    "action_button_style": "Compact existing action buttons",
+    "pagination_style": "Minimal rounded controls",
+    "rules": [
+      "Retain all existing columns.",
+      "Retain all existing row actions.",
+      "Retain existing sorting and filtering.",
+      "Retain pagination behavior.",
+      "Preserve selection and bulk actions.",
+      "Preserve expandable rows.",
+      "Preserve editable cells.",
+      "Preserve sticky headers and columns if present.",
+      "Do not convert dense tables into oversized cards.",
+      "Avoid excessive zebra striping.",
+      "Use horizontal scrolling when necessary instead of deleting columns.",
+      "Preserve table semantics and accessible relationships."
+    ],
+    "universal_component": "One DataTable for every list in the product (src/components/data-table). No page builds its own table chrome.",
+    "toolbar": "Search, filters, and one View menu (export, columns, sort) as pill buttons.",
+    "mobile": "Below 768px rows render as stacked cards: title, badge, subtitle, key facts, actions. Columns choose their place via mobile: title | badge | subtitle | hide.",
+    "touch": "Every row control has a 44px hit area on touch screens."
+  },
+  "forms_and_workflows": {
+    "form_surface": "var(--main-surface)",
+    "container_radius_px": 20,
+    "container_padding_px": 24,
+    "field_gap_px": 16,
+    "section_gap_px": 28,
+    "section_heading_size_px": 18,
+    "label_font_weight": 500,
+    "helper_text_size_px": 12,
+    "error_text_size_px": 12,
+    "required_indicator_color": "semantic.error.text",
+    "desktop_columns": "Respect existing logical field groups.",
+    "mobile_columns": 1,
+    "stepper": {
+      "apply_only_if_already_exists": true,
+      "step_circle_size_px": 32,
+      "connector_height_px": 2,
+      "active_step_color": "var(--accent-primary)",
+      "completed_step_color": "semantic.success.base",
+      "inactive_step_color": "var(--tertiary-surface)"
+    },
+    "rules": [
+      "Do not split a single-step form into multiple steps.",
+      "Do not combine existing workflow steps.",
+      "Do not reorder fields when order affects workflow meaning.",
+      "Do not change approval flows.",
+      "Do not remove existing confirmations.",
+      "Preserve submit, cancel, reset and save behavior.",
+      "Maintain visibility of validation and security messages."
+    ],
+    "edit_and_create_forms": "Grouped into titled bento cards; two columns on desktop, one on phones; sticky action bar on long forms.",
+    "modal_forms": "Same field styles as pages; 28px radius (rounded-[1.75rem]), no grey footer band; on phones dialogs become bottom sheets or full-height screens.",
+    "date_pickers_dropdowns": "Popovers with 20px radius (rounded-[1.25rem]), card surface, Satoshi, pill trigger, consistent with selects and comboboxes.",
+    "rich_text_editor": "Full toolbar with readable (>=18px) icons in a pill toolbar, grouped controls, same border and radius as inputs."
+  },
+  "overlays_and_feedback": {
+    "modals": {
+      "border_radius_px": 28,
+      "padding_px": 24,
+      "small_width_px": 400,
+      "medium_width_px": 560,
+      "large_width_px": 800,
+      "max_width": "calc(100vw - 32px)",
+      "background": "var(--main-surface)",
+      "backdrop": "var(--overlay)",
+      "shadow": "modal",
+      "header_title_size_px": 20,
+      "footer_gap_px": 10,
+      "preserve_existing_close_behavior": true,
+      "preserve_existing_confirmation_logic": true,
+      "phone": "Bottom sheet"
+    },
+    "drawers": {
+      "desktop_width_px": 480,
+      "large_width_px": 640,
+      "mobile_width": "100%",
+      "padding_px": 24,
+      "background": "var(--main-surface)",
+      "shadow": "large"
+    },
+    "popovers": {
+      "border_radius_px": 20,
+      "padding_px": 12,
+      "background": "var(--main-surface)",
+      "border": "1px solid var(--border-default)",
+      "shadow": "large"
+    },
+    "toasts": {
+      "border_radius_px": 14,
+      "padding_px": 14,
+      "icon_size_px": 20,
+      "title_font_size_px": 14,
+      "description_font_size_px": 13,
+      "background": "var(--main-surface)",
+      "shadow": "medium",
+      "preserve_existing_duration": true,
+      "preserve_existing_positioning_behavior": false,
+      "position": "top-right, offset 72px below the header"
+    },
+    "alerts": {
+      "border_radius_px": 12,
+      "padding_px": 14,
+      "style": "Soft semantic background with readable text and existing status icon",
+      "preserve_original_severity": true,
+      "preserve_original_message": true
+    },
+    "loading_states": {
+      "skeleton_background": "var(--tertiary-surface)",
+      "skeleton_highlight": "var(--secondary-surface)",
+      "skeleton_radius_px": 8,
+      "spinner_style": "Minimal circular indicator",
+      "preserve_existing_loading_logic": true,
+      "reduced_motion_fallback": "Static skeleton or non-animated loading state"
+    },
+    "empty_states": {
+      "icon_size_px": 40,
+      "title_size_px": 18,
+      "description_size_px": 14,
+      "alignment": "center where appropriate",
+      "style": "Minimal, calm and informative",
+      "preserve_existing_message_and_actions": true
+    },
+    "error_states": {
+      "style": "Clear semantic color, visible error message and existing recovery actions",
+      "preserve_error_details": true,
+      "preserve_existing_retry_behavior": true
+    }
+  },
+  "specialized_module_styling": {
+    "rule": "These visual treatments apply only when the corresponding module already exists.",
+    "kanban": {
+      "column_background": "var(--secondary-surface)",
+      "column_radius_px": 16,
+      "card_background": "var(--main-surface)",
+      "card_radius_px": 16,
+      "card_padding_px": 14,
+      "column_gap_px": 16,
+      "card_gap_px": 10,
+      "preserve_drag_and_drop": true,
+      "preserve_columns_and_statuses": true
+    },
+    "messaging": {
+      "conversation_list_background": "var(--main-surface)",
+      "received_message_background": "var(--secondary-surface)",
+      "sent_message_background": "var(--accent-light)",
+      "message_radius_px": 16,
+      "message_padding_px": 12,
+      "timestamp_size_px": 11,
+      "composer_radius_px": 20,
+      "avatar_size_px": 32,
+      "preserve_messages_threads_and_attachments": true
+    },
+    "video_meetings": {
+      "video_tile_radius_px": 16,
+      "video_tile_gap_px": 12,
+      "control_button_shape": "circle",
+      "control_button_size_px": 44,
+      "control_background": "var(--inverted-surface)",
+      "preserve_all_existing_meeting_controls": true
+    },
+    "file_management": {
+      "file_card_radius_px": 14,
+      "file_icon_container_size_px": 40,
+      "thumbnail_radius_px": 12,
+      "preserve_upload_download_and_access_behavior": true
+    },
+    "employee_and_customer_profiles": {
+      "profile_card_radius_px": 20,
+      "profile_avatar_size_px": 64,
+      "section_gap_px": 24,
+      "preserve_profile_fields_and_actions": true
+    },
+    "financial_interfaces": {
+      "numeric_font_variant": "tabular-nums",
+      "currency_format": "Preserve existing currency formatting",
+      "negative_value_style": "Semantic error color with existing minus sign or equivalent accessible indicator",
+      "positive_value_style": "Semantic success color where contextually correct",
+      "preserve_all_financial_precision": true
+    },
+    "healthcare_interfaces": {
+      "visual_density": "Professional and readable",
+      "critical_alert_visibility": "High",
+      "preserve_clinical_terminology": true,
+      "preserve_patient_information_visibility_rules": true,
+      "preserve_medication_units_and_measurements": true,
+      "avoid_decorative_styling_of_critical_clinical_information": true
+    },
+    "ai_interfaces": {
+      "message_radius_px": 18,
+      "composer_radius_px": 24,
+      "response_line_height": 1.65,
+      "existing_action_button_style": "Minimal ghost or rounded secondary button",
+      "preserve_ai_behavior_and_tool_permissions": true
+    },
+    "authentication_screens": {
+      "form_container_radius_px": 24,
+      "form_max_width_px": 440,
+      "input_height_px": 48,
+      "primary_button_height_px": 48,
+      "preserve_existing_authentication_methods": true,
+      "preserve_security_and_verification_steps": true
+    },
+    "settings_pages": {
+      "section_radius_px": 16,
+      "section_gap_px": 24,
+      "row_padding_vertical_px": 16,
+      "preserve_all_existing_settings": true
+    }
+  },
+  "imagery_and_decorative_elements": {
+    "style": "Minimal, modern and brand-aligned",
+    "allowed_where_already_present": [
+      "Profile avatars",
+      "Product illustrations",
+      "Existing 3D abstract illustrations",
+      "Existing brand assets",
+      "Existing promotional visuals",
+      "Existing thumbnails"
+    ],
+    "preferred_abstract_visual_style": [
+      "Soft 3D geometry",
+      "Rounded sculptural forms",
+      "Subtle gradients",
+      "Minimal geometric patterns",
+      "Restrained diagonal hatching"
+    ],
+    "image_radius_px": 16,
+    "preserve_existing_image_aspect_ratios": true,
+    "preserve_brand_logos": true,
+    "preserve_meaningful_image_content": true,
+    "rules": [
+      "Do not add illustrations merely to fill empty space.",
+      "Do not add promotional cards or subscription banners.",
+      "Do not introduce fictional staff avatars.",
+      "Do not add unrelated decorative images to professional workflows.",
+      "Do not use imagery that reduces text contrast.",
+      "Use existing assets wherever appropriate.",
+      "Never replace functional content with decorative visuals."
+    ]
+  },
+  "motion_and_microinteractions": {
+    "enabled_for_visual_feedback": true,
+    "duration_ms": {
+      "instant": 0,
+      "fast": 100,
+      "normal": 160,
+      "medium": 220,
+      "slow": 300
+    },
+    "easing": {
+      "standard": "cubic-bezier(0.2,0.8,0.2,1)",
+      "ease_out": "cubic-bezier(0.16,1,0.3,1)"
+    },
+    "allowed_animations": [
+      "Subtle hover color transition",
+      "Button pressed feedback",
+      "Focus ring transition",
+      "Existing modal fade",
+      "Existing dropdown appearance",
+      "Existing drawer appearance",
+      "Existing tooltip appearance",
+      "Visual progress indicator transition"
+    ],
+    "avoid": [
+      "Continuous decorative animations",
+      "Excessive bouncing",
+      "Parallax effects",
+      "Unnecessary page entrance animations",
+      "Animations that delay user actions",
+      "Layout-shifting hover effects",
+      "Artificial loading delays"
+    ],
+    "respect_prefers_reduced_motion": true,
+    "preserve_existing_interaction_timing": true,
+    "never_delay_functional_execution": true,
+    "tokens": {
+      "fast": "150ms",
+      "base": "200ms",
+      "slow": "280ms",
+      "ease": "cubic-bezier(0.4,0,0.2,1)"
+    },
+    "rules_added": [
+      "Transition only the properties that change; never transition: all.",
+      "Hover lifts are 1-2px or a background tint, never scale jumps.",
+      "Respect prefers-reduced-motion.",
+      "Scrolling: one scroll container per pane, no double scrollbars, overscroll contained."
+    ]
+  },
+  "responsive_design": {
+    "approach": "Mobile-first and loop-verified: a page is done only when it is clean at every check width.",
+    "breakpoints_px": {
+      "mobile_small": 320,
+      "mobile": 480,
+      "tablet": 768,
+      "small_desktop": 1024,
+      "desktop": 1280,
+      "large_desktop": 1440,
+      "ultrawide": 1920
+    },
+    "desktop": {
+      "grid_columns": 12,
+      "page_padding_px": 28,
+      "card_gap_px": 16,
+      "sidebar_width_px": 248,
+      "widths": ">=1440",
+      "max_content_width": "no hard cap on lists; forms and detail pages cap readable line length"
+    },
+    "tablet": {
+      "grid_columns": 8,
+      "page_padding_px": 16,
+      "card_gap_px": 14,
+      "navigation_behavior": "Preserve existing responsive navigation behavior.",
+      "widths": "768-1023",
+      "navigation": "bottom dock + drawer",
+      "tables": "table with horizontal scroll inside its card, sticky first column"
+    },
+    "mobile": {
+      "grid_columns": 4,
+      "page_padding_px": 16,
+      "card_gap_px": 12,
+      "page_title_size_px": 26,
+      "card_heading_size_px": 17,
+      "body_font_size_px": 14,
+      "preferred_touch_target_px": 44,
+      "card_layout": "Stack existing cards vertically when necessary.",
+      "forms": "Single-column presentation when appropriate.",
+      "tables": "Preserve all information using responsive presentation or horizontal scrolling."
+    },
+    "rules": [
+      "Avoid unintended horizontal page overflow.",
+      "Do not remove features on smaller screens.",
+      "Do not hide primary actions.",
+      "Do not hide critical navigation destinations.",
+      "Do not introduce new mobile navigation features without approval.",
+      "Prevent text and component overlap.",
+      "Allow text wrapping.",
+      "Use fluid widths.",
+      "Avoid unnecessary fixed component heights.",
+      "Maintain logical reading order.",
+      "Support browser zoom.",
+      "Preserve right-to-left layouts where already supported."
+    ],
+    "check_widths_px": [
+      360,
+      390,
+      768,
+      1024,
+      1280,
+      1440
+    ],
+    "tailwind_breakpoints": {
+      "sm": 640,
+      "md": 768,
+      "lg": 1024,
+      "xl": 1280,
+      "2xl": 1536
+    },
+    "phone": {
+      "widths": "360-767",
+      "grid_columns": 4,
+      "page_padding_px": 12,
+      "card_gap_px": 12,
+      "body_font_px": 16,
+      "touch_target_px": 44,
+      "navigation": "bottom dock + drawer",
+      "tables": "stacked cards",
+      "dialogs": "bottom sheet / full screen",
+      "filters": "in a sheet behind one Filters pill",
+      "page_header": "title, then actions wrap below; primary action stays visible"
+    },
+    "laptop": {
+      "widths": "1024-1439",
+      "grid_columns": 12,
+      "navigation": "framed sidebar (collapsible)"
+    },
+    "rules_added": [
+      "No horizontal page scroll at any width (document.scrollingElement.scrollWidth <= innerWidth).",
+      "Wide content (tables, charts, kanban) scrolls inside its own card, never the page.",
+      "Use dvh and safe-area insets; nothing hides under the mobile dock or the notch.",
+      "Charts resize with their tile and keep readable axis labels (>=13px on phones).",
+      "Long names, emails, SKUs and IDs wrap or truncate with a tooltip; nothing overlaps."
+    ]
+  },
+  "accessibility_and_usability": {
+    "target": "WCAG 2.2 AA",
+    "minimum_normal_text_contrast_ratio": "4.5:1",
+    "minimum_large_text_contrast_ratio": "3:1",
+    "minimum_required_non_text_contrast_ratio": "3:1",
+    "minimum_target_size_px": 24,
+    "preferred_touch_target_size_px": 44,
+    "visible_focus_indicator": true,
+    "focus_ring_width_px": 2,
+    "focus_ring_offset_px": 2,
+    "keyboard_navigation_required": true,
+    "preserve_accessible_names": true,
+    "preserve_semantic_html": true,
+    "preserve_screen_reader_support": true,
+    "preserve_aria_attributes": true,
+    "support_text_zoom_percent": 200,
+    "support_reduced_motion": true,
+    "support_existing_localization": true,
+    "rules": [
+      "Do not rely exclusively on color for information.",
+      "Do not suppress visible keyboard focus.",
+      "Keep icon-only controls accessible.",
+      "Maintain logical focus order.",
+      "Preserve dialog focus management.",
+      "Keep all important text readable.",
+      "Ensure charts have appropriate existing accessible alternatives.",
+      "Do not place critical information exclusively inside hover interactions.",
+      "Maintain visible and understandable validation messages.",
+      "Audit contrast in every supported theme.",
+      "Ensure pastel backgrounds use sufficiently dark text.",
+      "Preserve accessibility features during visual refactoring."
+    ]
+  },
+  "scrolling_and_overflow": {
+    "scrollbar_width_px": 6,
+    "scrollbar_thumb_radius_px": 9999,
+    "scrollbar_thumb_color": "var(--border-strong)",
+    "scrollbar_track_color": "transparent",
+    "preserve_native_scroll_behavior": true,
+    "preserve_keyboard_scrolling": true,
+    "rules": [
+      "Use subtle scrollbars where supported.",
+      "Do not permanently hide necessary scrollbars.",
+      "Avoid unnecessary nested scroll containers.",
+      "Do not clip dropdowns, menus or overlays.",
+      "Keep long data tables accessible.",
+      "Avoid custom scrolling implementations."
+    ]
+  },
+  "frontend_implementation_strategy": {
+    "detect_existing_framework": true,
+    "retain_existing_framework": true,
+    "retain_existing_component_library": true,
+    "retain_existing_dependency_versions": true,
+    "prefer_existing_dependencies": true,
+    "do_not_install_unnecessary_packages": true,
+    "do_not_migrate_frameworks": true,
+    "architecture": [
+      "Centralized theme tokens",
+      "Global typography system",
+      "Reusable visual component variants",
+      "Semantic color system",
+      "Consistent spacing system",
+      "Shared interaction states",
+      "Responsive presentation utilities"
+    ],
+    "framework_adaptation": {
+      "react": "Restyle existing React components and preserve hooks, props and event handlers.",
+      "nextjs": "Preserve routing, server components, client boundaries and data fetching.",
+      "vue": "Preserve reactive state, component contracts and events.",
+      "angular": "Preserve bindings, services, directives and existing application logic.",
+      "svelte": "Preserve stores, reactivity and component behavior.",
+      "tailwind": "Use centralized theme configuration and reusable visual utilities.",
+      "plain_css": "Use CSS custom properties and consistent reusable classes.",
+      "material_ui": "Use theme overrides and existing component variants.",
+      "shadcn": "Customize existing design tokens and component styles.",
+      "bootstrap": "Modernize existing Sass variables and component presentation without changing behavior.",
+      "other_frameworks": "Adapt the visual system without migrating the technology stack."
+    },
+    "implementation_rules": [
+      "Inspect the existing codebase before editing.",
+      "Identify the actual theme architecture.",
+      "Reuse existing reusable components.",
+      "Prefer token-based styling changes.",
+      "Avoid duplicated style definitions.",
+      "Avoid arbitrary per-page colors.",
+      "Avoid excessive inline CSS.",
+      "Avoid unnecessary important declarations.",
+      "Do not alter component contracts.",
+      "Do not change API-connected logic.",
+      "Do not replace working controls with static visual mockups.",
+      "Keep existing automated tests intact.",
+      "Preserve test selectors and stable component identifiers.",
+      "Ensure backward-compatible presentation-layer changes."
+    ]
+  },
+  "performance_requirements": {
+    "avoid_large_visual_dependencies": true,
+    "avoid_unnecessary_external_fonts": true,
+    "prefer_existing_or_optimized_font_assets": true,
+    "prefer_svg_icons": true,
+    "minimize_layout_shifts": true,
+    "preserve_existing_caching_behavior": true,
+    "preserve_existing_lazy_loading": true,
+    "avoid_expensive_blur_effects": true,
+    "avoid_excessive_animation_layers": true,
+    "avoid_unnecessary_component_rerenders": true,
+    "preserve_existing_application_performance": true,
+    "rules": [
+      "Modern styling must not materially degrade performance.",
+      "Use lightweight CSS transitions.",
+      "Avoid loading decorative images unnecessarily.",
+      "Do not introduce additional network requests without approval.",
+      "Avoid heavy visual effects on large scrolling interfaces."
+    ]
+  },
+  "universal_consistency_rules": [
+    "Every module must feel like part of the same product.",
+    "Use one shared typography system.",
+    "Use one shared spacing system.",
+    "Use one shared border radius scale.",
+    "Use one shared semantic color system.",
+    "Use consistent button variants.",
+    "Use consistent input fields.",
+    "Use consistent date and calendar styling.",
+    "Use consistent tables.",
+    "Use consistent navigation patterns.",
+    "Use consistent icon styling.",
+    "Use consistent elevation levels.",
+    "Use consistent hover and focus states.",
+    "Use consistent loading and feedback states.",
+    "Do not create a separate visual language for each page.",
+    "Allow necessary visual density differences between specialized modules.",
+    "Brand identity may change through theme tokens rather than component reinvention.",
+    "Never sacrifice operational usability for visual consistency."
+  ],
+  "execution_workflow": {
+    "phase_1": {
+      "name": "Existing Application Audit",
+      "tasks": [
+        "Inspect application routes and pages.",
+        "Identify existing components.",
+        "Identify existing functionality.",
+        "Identify theme and styling architecture.",
+        "Identify existing brand colors.",
+        "Identify repeated visual inconsistencies.",
+        "Identify existing responsive behavior.",
+        "Record functional behavior before modification.",
+        "Capture baseline screenshots where possible."
+      ]
+    },
+    "phase_2": {
+      "name": "Centralized Design System",
+      "tasks": [
+        "Establish semantic color tokens.",
+        "Establish typography tokens.",
+        "Establish spacing tokens.",
+        "Establish border radius tokens.",
+        "Establish elevation tokens.",
+        "Establish responsive sizing tokens.",
+        "Establish component interaction states."
+      ]
+    },
+    "phase_3": {
+      "name": "Shared Component Transformation",
+      "tasks": [
+        "Restyle existing application shell.",
+        "Restyle existing navigation.",
+        "Restyle existing headers.",
+        "Restyle existing buttons.",
+        "Restyle existing forms.",
+        "Restyle existing cards.",
+        "Restyle existing tables.",
+        "Restyle existing overlays.",
+        "Restyle existing feedback states."
+      ]
+    },
+    "phase_4": {
+      "name": "Module-Level Visual Transformation",
+      "tasks": [
+        "Apply shared visual tokens to existing modules.",
+        "Improve visual alignment.",
+        "Improve information hierarchy.",
+        "Improve existing dashboard compositions.",
+        "Improve existing chart presentation.",
+        "Improve existing calendar presentation.",
+        "Improve responsive visual layouts.",
+        "Preserve all existing operational functionality."
+      ]
+    },
+    "phase_5": {
+      "name": "Functional and Visual Verification",
+      "tasks": [
+        "Compare original and redesigned routes.",
+        "Verify original controls remain present.",
+        "Verify button actions remain unchanged.",
+        "Verify form submission remains unchanged.",
+        "Verify validation remains unchanged.",
+        "Verify API contracts remain unchanged.",
+        "Verify authentication and permissions.",
+        "Verify original data remains unchanged.",
+        "Run existing automated tests where available.",
+        "Compare before and after screenshots.",
+        "Verify responsive layouts.",
+        "Audit accessibility.",
+        "Check performance regressions."
+      ]
+    }
+  },
+  "acceptance_criteria": {
+    "visual": [
+      "Premium and contemporary appearance",
+      "Strong visual consistency",
+      "Clean monochromatic foundation",
+      "Selective accent colors",
+      "Soft and intentional rounded corners",
+      "Balanced whitespace",
+      "Clear typography hierarchy",
+      "Readable cards and data tables",
+      "Modern and consistent navigation",
+      "Accessible foreground and background combinations",
+      "Responsive visual layouts",
+      "Consistent design tokens across modules"
+    ],
+    "functional": [
+      "No existing feature removed",
+      "No unauthorized feature added",
+      "No business logic modified",
+      "No existing API contract modified",
+      "No existing route broken",
+      "No existing workflow changed",
+      "No existing form behavior changed",
+      "No permission or security regression",
+      "No fictional data introduced",
+      "No existing control replaced by non-functional decoration",
+      "No existing test removed to hide a regression",
+      "Functional parity verified wherever testing is available"
+    ],
+    "quality_assurance": {
+      "viewport_testing_px": [
+        320,
+        375,
+        768,
+        1024,
+        1440,
+        1920
+      ],
+      "verify_existing_light_theme": true,
+      "verify_dark_theme_if_supported": true,
+      "verify_hover_states": true,
+      "verify_focus_states": true,
+      "verify_disabled_states": true,
+      "verify_loading_states": true,
+      "verify_error_states": true,
+      "verify_empty_states": true,
+      "verify_text_overflow": true,
+      "verify_long_content": true,
+      "verify_navigation": true,
+      "verify_accessibility": true,
+      "verify_functional_regressions": true
+    }
+  },
+  "expected_output": {
+    "deliverable": "A fully restyled existing application with a centralized reusable modern design system.",
+    "required_summary": [
+      "Design tokens introduced or updated",
+      "Existing components visually transformed",
+      "Pages and modules visually updated",
+      "Responsive improvements",
+      "Accessibility improvements",
+      "Files modified",
+      "Tests executed and actual results",
+      "Functional parity verification",
+      "Known limitations or unverified behavior"
+    ],
+    "do_not_deliver": [
+      "Static dashboard mockup instead of the working application",
+      "Unrelated replacement software",
+      "Unrequested modules",
+      "Non-functional UI controls",
+      "Fictional analytics",
+      "Unverified claims of successful testing"
+    ]
+  },
+  "final_instruction": "Transform the appearance, not the purpose of the software. Treat the existing application as the authoritative source of functionality and the provided design system as the authoritative source of visual styling. Preserve all existing behaviors, data, workflows, security restrictions and integrations. Apply the visual language universally through reusable design tokens and component styles. If a component does not exist, do not create it merely because it appears in this specification. The final result must be the same working software with a significantly more modern, premium, consistent and accessible user interface.",
+  "changelog_from_1_0_0": [
+    "Typeface is now Satoshi everywhere (was Inter). Satoshi is mandatory: it is part of the bento theme.",
+    "Colour system replaced with the shipped reference tokens: teal action colour, neutral grey canvas, white cards, inverted #171717 active pill.",
+    "Application shell is the framed bento layout: white sidebar and header sit on the canvas, the main area is its own rounded panel, so the three read as separate bento tiles.",
+    "Warm 'temperature' wash added: a very light amber-to-peach glow rising from the bottom of the dashboard canvas, the collapsed sidebar rail and chart cards.",
+    "Icons standardised on Hugeicons (stroke, one weight). Old lucide icons are migrated as screens are touched.",
+    "Brand and provider names show their real logos (webp), never plain text.",
+    "Charts are smaller and denser, in varied bento grid tiles, using the chart-1..10 palette.",
+    "Every list uses one universal data table; on phones rows become stacked cards.",
+    "Dialogs, dropdowns, date pickers, rich-text editor and edit forms follow one bento style.",
+    "Responsive is part of done: every page is checked at 360/390, 768, 1024, 1280 and 1440 widths, in a loop, until no page is left.",
+    "Lessons from review feedback added: what made screens look 'too AI', messy or like a different template.",
+    "2.1.0: everything shipped in the reference app redesign is now the standard. Radii, toasts and charts corrected to match the shipped code; the implementation catalogue, reference assets and a leftovers backlog were added."
+  ],
+  "icons_and_logos": {
+    "icon_library": "Hugeicons (@hugeicons/react + @hugeicons/core-free-icons), stroke style, one stroke width.",
+    "legacy": "lucide-react icons are legacy. Replace them with the Hugeicons equivalent whenever a screen is touched; never mix both sets on one screen.",
+    "icon_containers": "Icons inside soft rounded chips (IconChip tones) in lists, cards and empty states.",
+    "logos": "Integrations, Payment providers, sales channels and marketplaces (Shopify, Stripe, QuickBooks, PayPal, Slack, etc.) show their real logo image (webp, in public/), never only the name as text. Self-delivery shows the the reference app logo.",
+    "product_images": "Lists and detail pages show the real product image with a neutral placeholder only when none exists."
+  },
+  "page_coverage_loop": {
+    "purpose": "Make sure no page is missed.",
+    "inventory": "Build the page list from the router itself (every page.tsx under src/app, every route file in the embedded app), not from the navigation menu.",
+    "dynamic_routes": "Open a real record by clicking the first row of its list page; if a list is empty, note it and seed data locally.",
+    "per_page": [
+      "Open at each check width in light mode, then dark mode at 390 and 1440.",
+      "Run the automated audit (font, overflow, tap targets, small text, legacy icons, text-only logos).",
+      "Look at the screenshot against the bento rules.",
+      "Fix at the shared component first, then the page.",
+      "Re-check, then mark the page done."
+    ],
+    "stop_condition": "Every page in the inventory is marked done, the final full sweep finds no new issue, and typecheck/lint pass."
+  },
+  "review_feedback_lessons": {
+    "avoid": [
+      "Looking 'too AI': gradients everywhere, glowing borders, emoji, generic hero blocks, oversized cards.",
+      "Messy screens: too many competing colours, uneven gaps, mixed radii, cards inside cards inside cards.",
+      "A page that looks like a different template from the rest of the product.",
+      "Sidebar, header and content blended into one flat surface.",
+      "Charts that are too large or all the same shape.",
+      "Old or mixed icon styles, bold collapsed-sidebar icons next to thin expanded ones.",
+      "Plain-text brand names where a logo belongs.",
+      "Small, cramped edit dialogs and a toolbar-less rich-text editor.",
+      "Dead space above the sidebar logo; tiny arrows where clear centred controls are needed."
+    ],
+    "prefer": [
+      "Calm neutral canvas, white tiles, one action colour, clear separation.",
+      "Compact charts in a varied bento grid.",
+      "Real logos and product images.",
+      "Consistent pills: buttons, nav, chips, search, toolbar buttons."
+    ]
+  },
+  "acceptance_criteria_added": [
+    "Computed font-family on body, headings, inputs, buttons, tables and charts starts with Satoshi.",
+    "Every page in the inventory passes the audit at every check width in light mode, and at 390/1440 in dark mode.",
+    "No lucide icon remains on a page marked done (unless no Hugeicons equivalent exists, noted in the report).",
+    "No functionality, route, permission, API call or data changes.",
+    "Every page matches the shipped reference implementation (standards-shell.md, standards-components.md) and every leftover in known_leftovers_backlog that appears on a page is fixed before that page is marked done."
+  ],
+  "standard_source": {
+    "rule": "The reference implementation is the bento standard. When this prompt and the shipped code disagree, the code wins.",
+    "commits": "Reference app bento redesign: bento shell; Satoshi type scale and global data tables; centred header search; settings cards and real logos; dialogs, dropdowns and View menu; warm glow and media upload; delivery ratio card; mobile, laptop and dark-mode pass.",
+    "reference_assets_in_bentoui_skill": {
+      "tokens": "skills/bentoui/assets/bento-tokens.css (drop-in Tailwind v4 tokens)",
+      "shell_standard": "skills/bentoui/references/standards-shell.md",
+      "component_standard": "skills/bentoui/references/standards-components.md",
+      "checklist": "skills/bentoui/references/bento-rules.md"
+    }
+  },
+  "implementation_standard": {
+    "application_shell": [
+      "Framed layout by default: full-width header with brand, wide centred grey search pill ('Start searching here…', scope menu behind a filter icon at the right end), outlined icon buttons, ringed avatar with name and role; the account menu lives in the header.",
+      "White sidebar card on the grey canvas: uppercase section headings, near-black inverted active pill, collapse toggle on the first heading row, lighter item weight, workspace logo, no dead space at the top.",
+      "Collapsed rail: centred 48px round items with larger icons and tooltips; group flyouts stay on screen; no corner markers.",
+      "Main area is the .bento-canvas panel: inset and rounded from sm up, so the header, sidebar and content read as separate tiles.",
+      "Soft controls take white on the grey canvas and grey inside cards (--control)."
+    ],
+    "typography": [
+      "Satoshi with Regular for text and Medium for titles and emphasis; larger, tighter page and card titles; role-based text sizes from @theme; semibold maps to 500."
+    ],
+    "dashboard_and_charts": [
+      "Larger greeting; KPI cards with round icon badges, 2x2 grid on phones.",
+      "Plain-element bento charts: hatched column chart (orders performance, with the average label in its own gutter and dates centred under columns), segment meters, tick gauge (delivery ratio with status pill in the header, delivered/returned tiles, target label above the ticks), dot-matrix the country map with city glow, class column chart that doubles as the class tabs, top products with thumbnails and numbered rank marks, clients table with tinted delivery-ratio pills.",
+      "Warm amber wash rising from the bottom of the dashboard canvas, the sidebar and the dashboard chart cards (fainter in dark mode).",
+      "Dashboard scales for small laptops (1024-1499px) and very wide monitors (.dash-fit)."
+    ],
+    "data_tables": [
+      "One bento style for every list: rounded uppercase header, soft dividers, pill tabs with counts (tab rows scroll sideways with a mouse wheel), tinted icon chips, inset tables, toolbar and tabs on one row.",
+      "View menu: wide panel with a two-column column picker, sort pills and an arrowed direction switch; export checks permissions.",
+      "Phones: rows become cards; columns declare mobile: title | badge | subtitle | hide.",
+      "Empty state stays centred in the visible part of wide tables."
+    ],
+    "forms_and_overlays": [
+      "Form pages: each section is a bento card with a title column; the workspace page has an identity card with the logo.",
+      "Dialogs: no grey footer band, neutral close button, theme pill buttons and controls, neutral focus rings; bottom sheets on phones.",
+      "Closing animations hold their last frame, so dialogs, sheets and menus never flash before unmounting.",
+      "Searchable dropdowns: the search box is one grey pill (no inner white box, no teal ring).",
+      "Calendar, date range picker, combobox and dropdown menus share the popover style.",
+      "Rich-text editor: full pill toolbar with readable icons.",
+      "Product create and edit share the media area (upload, drop, URL); images upload right after the product is created.",
+      "Toasts top right below the header (offset 72px), so page actions stay clickable.",
+      "Forms don't call router.refresh() after saving; they invalidate cached lists instead."
+    ],
+    "logos_and_images": [
+      "Real brand logos in public/logos (webp preferred) via brand-logos.ts and brand-logo.tsx, falling back to a drawn wordmark; shown in integration tiles and next to provider names in tables.",
+      " Every new logo gets a SOURCES.md entry.",
+      "Integrations catalogue tiles, Stores page and channel profile form use logo tiles."
+    ],
+    "colour_hygiene": [
+      "Leftover teal accents, tick boxes, spinners and ad-hoc short inputs moved to the neutral theme and standard controls; raw red, green and amber replaced with theme tokens; dark-mode badge and pill text kept readable."
+    ],
+    "mobile": [
+      "Mobile dock with a raised New order button, hidden while the nav drawer is open; the nav drawer always opens expanded on phones; compact header; stacked page headers; class tiles and trimmed dashboard tables on phones."
+    ]
+  },
+  "known_leftovers_backlog": [
+    "About 95 files still import lucide-react (most of components/ui, data-table, form-page, toasts, dashboard); RowAction.icon and MetricStripItem.icon are typed LucideIcon. Migrate to Hugeicons.",
+    "Confirm dialog still uses rounded-[14px] and a raw rgba backdrop.",
+    "InputGroup rests at rounded-lg border-input bg-card instead of the grey control fill (affects the number stepper).",
+    "Chart axis and legend text at 11px (ECharts defaults to 10px); the floor is 12px desktop, 13px phones.",
+    "Raw hex in the delivery-ratio pill (#7ee2a8, #f5a524, #ffc46b) and the notification dot (#f26a3d); .status-* utilities have no dark variants.",
+    "text-primary (teal) still used in 21 places.",
+    "Only the orders manager and carriers pages declare mobile column roles.",
+    "Typo text-foregrouny in components/orders/order-detail.tsx; about 25 duplicated classes such as 'font-medium font-medium'.",
+    "Card shell class string pasted in about 6 files instead of importing surfaceCard; its shadow doesn't use --shadow-card.",
+    "transition-all still used once in components/returns/return-receive.tsx.",
+    "Breakpoints defined in three places (usePhone 640px, sidebar 1024px, legibility floor 767px).",
+    "Stale comments say the account sits in the sidebar (app-header framed prop, nav-layout-dialog).",
+    "Non-framed sidebar toggle at left-[14.5rem] while the sidebar is 15.5rem wide.",
+    "ECharts is still bundled but unused on the dashboard; Recharts is used in two places."
+  ],
+  "known_leftovers_backlog_note": "These are leftovers observed in the reference codebase; treat them as the kinds of drift to look for in any project."
+}

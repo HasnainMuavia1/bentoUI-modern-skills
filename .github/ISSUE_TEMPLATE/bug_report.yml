@@ -1,0 +1,32 @@
+name: Bug report
+description: Something in the skill, audit or ledger doesn't work as described
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you ran or asked, and what went wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: stack
+    attributes:
+      label: Stack
+      placeholder: "Next.js 16 App Router, Tailwind v4"
+  - type: input
+    id: version
+    attributes:
+      label: Claude Code version
+      placeholder: "claude --version"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or audit output
+      description: Please use demo data only.

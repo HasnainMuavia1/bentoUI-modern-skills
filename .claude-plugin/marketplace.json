@@ -1,0 +1,23 @@
+{
+  "name": "bentoui-modern-skills",
+  "owner": {
+    "name": "Hasnain Muavia",
+    "url": "https://github.com/HasnainMuavia1"
+  },
+  "metadata": {
+    "description": "Modern bento UI skills for Claude Code.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "bentoui",
+      "source": "./",
+      "description": "Bento design system + responsive page-by-page audit loop (Satoshi, bento tiles, inverted pills, real logos, compact charts).",
+      "version": "1.0.0",
+      "author": { "name": "Hasnain Muavia" },
+      "license": "MIT",
+      "keywords": ["bento", "design-system", "responsive", "tailwind", "satoshi"],
+      "category": "design"
+    }
+  ]
+}

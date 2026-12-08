@@ -1,0 +1,33 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: JSON files parse
+        run: |
+          for f in prompts/*.json skills/bentoui/references/*.json .claude-plugin/*.json; do python -m json.tool "$f" > /dev/null && echo "ok $f"; done
+      - name: Prompt copies match
+        run: cmp prompts/bento-ui-prompt.json skills/bentoui/references/bento-prompt-v2.json
+      - name: Scripts compile
+        run: |
+          python -m py_compile skills/bentoui/scripts/pages.py
+          node --check skills/bentoui/scripts/audit.js
+      - name: Ledger finds routes in a sample app
+        run: |
+          mkdir -p /tmp/demo/src/app/dashboard /tmp/demo/src/app/'(auth)'/sign-in /tmp/demo/src/app/orders/'[id]'
+          touch /tmp/demo/src/app/page.tsx /tmp/demo/src/app/dashboard/page.tsx /tmp/demo/src/app/'(auth)'/sign-in/page.tsx /tmp/demo/src/app/orders/'[id]'/page.tsx
+          python skills/bentoui/scripts/pages.py init --root /tmp/demo
+          python skills/bentoui/scripts/pages.py status --root /tmp/demo | grep -q "0/4 done"
