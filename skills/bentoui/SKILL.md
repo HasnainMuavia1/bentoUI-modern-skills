@@ -34,24 +34,26 @@ The bento theme is not a mood board. It is the system shipped in a production Ne
 - Match the standard: same classes, radii, tokens, icons and logos as the standards files. Don't invent a new style for one page.
 - Fix the shared component before the page. One fix in `DataTable`, `Dialog` or the shell fixes many pages. Patch a single page only when the problem is really local to it.
 
+**Paths.** `<skill-dir>` below is the folder that holds this `SKILL.md` (for example `~/.claude/skills/bentoui`, `~/.codex/skills/bentoui` or `.agents/skills/bentoui`). Use the real path when you run a command.
+
 ## 1. Set up (once per run)
 
 1. **Find the app root.** It is the folder holding `src/app` or `app` .
 2. **Build the ledger from the router:**
    ```bash
-   python3 ~/.claude/skills/bentoui/scripts/pages.py init --root <app-root>
-   python3 ~/.claude/skills/bentoui/scripts/pages.py status --root <app-root>
+   python3 <skill-dir>/scripts/pages.py init --root <app-root>
+   python3 <skill-dir>/scripts/pages.py status --root <app-root>
    ```
    - It lists every `page.tsx` (Next.js) or route file (React Router), not just what the menu shows.
    - It keeps earlier statuses, so re-running `init` after a break resumes the run.
    - Add `.bentoui/` to the app's `.gitignore` if `init` says so.
 3. **Confirm Satoshi is wired in.** The root layout must link the Fontshare stylesheet, and `--font-ui` must start with `"Satoshi"`. Fix this first if either is missing.
-4. **Start the app.** Use the dev server (for example `pnpm dev`, or `docker compose up -d`; use the project's local seed account). Open it in the built-in browser pane (`mcp__Claude_Browser__*`), since it is a localhost page. Sign in with the local seed account only, never a production credential.
+4. **Start the app.** Use the dev server (for example `pnpm dev`, or `docker compose up -d`; use the project's local seed account). Open it in a browser you can drive (in Claude Code: the built-in browser pane or Claude in Chrome; in other agents: their browser or Playwright MCP), since it is a localhost page. Sign in with the local seed account only, never a production credential.
 
 ## 2. The loop: repeat until `next` prints ALL PAGES DONE
 
 ```bash
-python3 ~/.claude/skills/bentoui/scripts/pages.py next --root <app-root>
+python3 <skill-dir>/scripts/pages.py next --root <app-root>
 ```
 
 For the page it returns:
@@ -79,8 +81,8 @@ For the page it returns:
 5. **Re-check** the widths that failed until the audit is clean and the screenshot looks right. If a check fails three times on the same thing, mark the page `issue` with a note and move on; the final sweep comes back to it.
 6. **Record:**
    ```bash
-   python3 ~/.claude/skills/bentoui/scripts/pages.py widths <route> 390,768,1024,1440 --root <app-root>
-   python3 ~/.claude/skills/bentoui/scripts/pages.py mark <route> done --root <app-root>
+   python3 <skill-dir>/scripts/pages.py widths <route> 390,768,1024,1440 --root <app-root>
+   python3 <skill-dir>/scripts/pages.py mark <route> done --root <app-root>
    ```
    - Use `mark <route> issue --note "..."` when something is left.
    - Use `skip` only for redirect-only or catch-all routes, with a note.

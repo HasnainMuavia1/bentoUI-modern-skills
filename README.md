@@ -200,7 +200,43 @@ Table rows become cards, the sidebar becomes a drawer, and a floating dock keeps
 
 ## <img src="https://api.iconify.design/hugeicons/package-02.svg?color=%230B7A71" width="22" align="top" /> Install
 
-### Option 1: Claude Code plugin (recommended)
+bentoUI follows the open [Agent Skills](https://agentskills.io) format: one folder with a `SKILL.md`, plus `references/`, `scripts/` and `assets/`. Any agent that reads skills can use it, and any other AI can use the JSON prompt.
+
+| Agent | Fastest way |
+|---|---|
+| <img src="https://api.iconify.design/hugeicons/command-line.svg?color=%230B7A71" width="16" align="top" /> **Any skills-aware agent** | `npx skills add HasnainMuavia1/bentoUI-modern-skills` |
+| <img src="https://api.iconify.design/hugeicons/ai-brain-01.svg?color=%230B7A71" width="16" align="top" /> **Claude Code** | Plugin marketplace, or copy to `~/.claude/skills/` |
+| <img src="https://api.iconify.design/hugeicons/ai-chat-02.svg?color=%230B7A71" width="16" align="top" /> **Claude.ai / Claude Desktop** | Upload `bentoui.zip` under Settings → Capabilities → Skills |
+| <img src="https://api.iconify.design/hugeicons/code.svg?color=%230B7A71" width="16" align="top" /> **OpenAI Codex CLI** | Copy to `~/.codex/skills/` |
+| <img src="https://api.iconify.design/hugeicons/cursor-magic-selection-02.svg?color=%230B7A71" width="16" align="top" /> **Cursor** | Copy to `.cursor/skills/` (project) or `~/.cursor/skills/` |
+| <img src="https://api.iconify.design/hugeicons/github-01.svg?color=%230B7A71" width="16" align="top" /> **GitHub Copilot (VS Code agent mode)** | Copy to `.github/skills/` |
+| <img src="https://api.iconify.design/hugeicons/star.svg?color=%230B7A71" width="16" align="top" /> **Gemini CLI** | Copy to `~/.gemini/skills/` |
+| <img src="https://api.iconify.design/hugeicons/source-code.svg?color=%230B7A71" width="16" align="top" /> **OpenCode, Goose, Amp, Windsurf, Cline and others** | `npx skills add …` or copy to `.agents/skills/` |
+| <img src="https://api.iconify.design/hugeicons/chat-bot.svg?color=%230B7A71" width="16" align="top" /> **ChatGPT, Gemini web, v0, Bolt, Lovable** | Paste the JSON prompt |
+
+> Skill folders differ a little between tool versions. If a path below is not picked up, check your agent's docs for "skills" and drop the same `bentoui` folder there.
+
+### 1. One command for every agent (recommended)
+
+The open [`skills`](https://skills.sh) CLI detects the agents on your machine and installs the skill into each of them:
+
+```bash
+npx skills add HasnainMuavia1/bentoUI-modern-skills
+```
+
+Pick specific agents, or install for your user instead of the project:
+
+```bash
+npx skills add HasnainMuavia1/bentoUI-modern-skills -a claude-code -a codex -a cursor -a gemini-cli -a github-copilot -a opencode
+```
+
+```bash
+npx skills add HasnainMuavia1/bentoUI-modern-skills -g
+```
+
+### 2. Claude Code
+
+As a plugin:
 
 ```bash
 claude plugin marketplace add HasnainMuavia1/bentoUI-modern-skills
@@ -210,30 +246,66 @@ claude plugin marketplace add HasnainMuavia1/bentoUI-modern-skills
 claude plugin install bentoui@bentoui-modern-skills
 ```
 
-Or, inside a Claude Code session:
+Or inside a session: `/plugin marketplace add HasnainMuavia1/bentoUI-modern-skills`, then `/plugin install bentoui@bentoui-modern-skills`.
 
-```text
-/plugin marketplace add HasnainMuavia1/bentoUI-modern-skills
-/plugin install bentoui@bentoui-modern-skills
+Or copy the folder (see step 4 for the clone):
+
+```bash
+mkdir -p ~/.claude/skills && cp -R bentoUI-modern-skills/skills/bentoui ~/.claude/skills/
 ```
 
-### Option 2: Copy the skill
+Start a new session and run `/bentoui`, or just ask for the bento theme.
+
+### 3. Claude.ai and Claude Desktop
+
+1. Build the zip from a clone (step 4):
+   ```bash
+   cd bentoUI-modern-skills/skills && zip -r ../bentoui.zip bentoui
+   ```
+2. In Claude, open **Settings → Capabilities**, turn on **Code execution**, then under **Skills** choose **Upload skill** and pick `bentoui.zip`.
+3. Ask Claude to "use the bentoUI skill" on your screens or code. The page loop needs a browser it can drive, so the full loop works best in Claude Code.
+
+### 4. Copy by hand (Codex, Cursor, Copilot, Gemini CLI and others)
+
+Clone once:
 
 ```bash
 git clone https://github.com/HasnainMuavia1/bentoUI-modern-skills.git
 ```
 
+Then copy `skills/bentoui` to the folder your agent reads:
+
+| Agent | Your user (all projects) | One project |
+|---|---|---|
+| Claude Code | `~/.claude/skills/bentoui` | `.claude/skills/bentoui` |
+| OpenAI Codex CLI | `~/.codex/skills/bentoui` | `.agents/skills/bentoui` |
+| Cursor | `~/.cursor/skills/bentoui` | `.cursor/skills/bentoui` |
+| GitHub Copilot | `~/.copilot/skills/bentoui` | `.github/skills/bentoui` |
+| Gemini CLI | `~/.gemini/skills/bentoui` | `.gemini/skills/bentoui` |
+| OpenCode | `~/.config/opencode/skills/bentoui` | `.opencode/skills/bentoui` |
+| Anything else | | `.agents/skills/bentoui` |
+
+For example, for Codex:
+
 ```bash
-mkdir -p ~/.claude/skills && cp -R bentoUI-modern-skills/skills/bentoui ~/.claude/skills/bentoui
+mkdir -p ~/.codex/skills && cp -R bentoUI-modern-skills/skills/bentoui ~/.codex/skills/
 ```
 
-Start a new Claude Code session and the skill is available as `/bentoui`.
+**Agents without skill support** (older Cursor rules, Windsurf rules, Cline, Aider): copy the folder into your project, then add one line to `AGENTS.md`, `.cursorrules`, `.windsurfrules` or `CONVENTIONS.md`:
 
-### Option 3: Any AI tool
+```text
+For any UI work, follow skills/bentoui/SKILL.md and the files it links to.
+```
 
-Paste [`prompts/bento-ui-prompt.json`](prompts/bento-ui-prompt.json) into ChatGPT, Cursor, Gemini or any coding agent. It is the complete spec as one structured prompt.
+### 5. Any AI chat (no install)
 
-**Requirements for the loop:** Python 3, a running dev server for your app, and a browser your agent can drive (Claude Code's built-in browser or Claude in Chrome).
+Paste [`prompts/bento-ui-prompt.json`](prompts/bento-ui-prompt.json) into ChatGPT, Gemini, Claude, v0, Bolt, Lovable or any coding agent. It is the complete spec as one structured prompt; add one line such as "Apply this to my dashboard page" and your code.
+
+### Requirements for the page loop
+
+- **Python 3** for `scripts/pages.py` (the route ledger).
+- **Your app running locally** (`pnpm dev` or similar).
+- **A browser the agent can drive** for `scripts/audit.js`: Claude Code's built-in browser or Claude in Chrome, a Playwright or Chrome DevTools MCP server in other agents. Without one, the agent can still apply the standards from the docs; only the automatic audit is skipped.
 
 ## <img src="https://api.iconify.design/hugeicons/mouse-left-click-01.svg?color=%230B7A71" width="22" align="top" /> Usage
 
@@ -248,7 +320,7 @@ Or just ask in plain words, and the skill starts by itself:
 - "Bring the bento theme to this new Next.js project."
 - For long unattended runs: `/loop /bentoui continue`
 
-The ledger can also be driven by hand:
+The ledger can also be driven by hand (paths shown for Claude Code; use your agent's skill folder):
 
 ```bash
 python3 ~/.claude/skills/bentoui/scripts/pages.py init   --root ./frontend   # find every route

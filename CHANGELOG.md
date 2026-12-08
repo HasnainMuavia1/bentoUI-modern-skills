@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- README: install steps for every major AI agent (skills CLI, Claude Code, Claude.ai, Codex, Cursor, Copilot, Gemini CLI, OpenCode, and a no-install prompt).
+- `SKILL.md`: script paths are relative to the skill folder, so the skill works outside Claude Code.
+
 ## 1.0.0 · 2026-12-08
 
 First public release.
