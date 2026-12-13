@@ -419,3 +419,15 @@ bg-background/90 backdrop-blur-md
 8. **Breakpoint and toggle mismatches.**
    - Breakpoint detection is split: `usePhone` uses 640, the sidebar has its own 1024 `matchMedia`, and the legibility floor uses 767.
    - The non-framed sidebar's edge toggle sits at `left-[14.5rem]`, while the aside is `15.5rem` wide, even though its comment says it is centred on the border.
+
+
+## 4.8 Landing pages
+
+The public page follows the same bento rules as the app: grey canvas, white tiles, `gap-4`/`gap-5` between them, nothing on the bare canvas but tiles.
+
+- **Header:** a floating pill (`sticky top-3`, `rounded-full bg-card/95 shadow-tile backdrop-blur`, `h-16`), logo left, section links centred (`h-10 rounded-full font-semibold text-foreground/70`), one primary **Log in** button (`h-12 px-7`). On phones the links move into a rounded dropdown tile.
+- **Hero:** one large tile with the headline, two actions, success-tinted check pills and the product preview, with a faint brand radial at the bottom.
+- **Sections:** a `HeadTile` (eyebrow pill in `bg-accent`, bold title, lead, then tabs/actions) followed by content tiles. Tabs are the white pill track with a solid brand active tab. Feature grids mix spans (`lg:grid-cols-12` or `-4`) and include one accent tile (`bg-primary text-primary-foreground`) or one dark tile, never more. Product previews sit in a tile with `bg-accent/40`, not grey.
+- **Pricing:** an intro tile plus one tile per plan; the featured plan gets `ring-2 ring-primary` and an inline "Most popular" pill.
+- **End:** a dark call-to-action tile and a footer tile (link columns plus a legal row).
+- Grid containers need `[&>*]:min-w-0` so scrolling tab tracks don't widen the page on phones.
