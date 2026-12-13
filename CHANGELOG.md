@@ -5,6 +5,7 @@
 - Auth screens: split layout (bordered form tile with logo and Back pill, black brand panel with a grain gradient). Unbuilt social sign-in is disabled with a "Coming soon" tooltip.
 - Landing and public pages: white page with black grain bands, a shared full-width header and black footer, hero without a box, animated SVG illustrations for role cards, legal pages on the same shell.
 - New rules against boxes and glows on public pages and against invented proof (logos, testimonials, numbers).
+- Public pages use white tokens (no grey canvas inside previews); pricing switch and plan cards; AI prompt box and chat replay; no giant footer wordmark.
 
 ## 1.3.2
 

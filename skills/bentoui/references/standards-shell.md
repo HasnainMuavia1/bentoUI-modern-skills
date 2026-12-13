@@ -424,14 +424,15 @@ bg-background/90 backdrop-blur-md
 
 ## 4.8 Landing pages and public pages
 
-The public site is a **white page with black brand bands**, in the same colours as the sign-in brand panel. It is not the app's grey canvas.
+The public site is a **white page with black brand bands**, in the same colours as the sign-in brand panel. It is not the app's grey canvas: scope white tokens to the public pages (`.site { --background: #fff; --muted/--secondary: a faint brand tint; }`, light theme only) so product previews and chips inside them are white too.
 
 - **Header** (shared by every public page): full-width `sticky top-0 bg-card/95 backdrop-blur`, `h-18`, a bottom border that appears once scrolled. Logo left, section links centred, theme toggle, one primary **Log in** button. Links are absolute (`/#pricing`) so the same header works on legal pages. On phones the links move into a dropdown tile.
 - **Hero:** no box around it. Big headline on the left (`text-[4.8rem] font-bold tracking-[-0.045em]`, the last phrase in the brand colour, the logo inline), lead and two actions on the right, a "New" pill above. Then a **black band** with the grain and a small notch label, holding the product window: a white tile with a tab row of the product's modules (active tab: brand underline, bold) and the real product view for each.
 - **Sections** alternate white and black. White sections: eyebrow in the brand colour, a heading of `text-[3.3rem]` on the left, the lead and a "more" link on the right, then cards (`rounded-[1.5rem] border`, visual on top, title and text below). Black sections: grain in its **dark tone** (no white in the gradient) so white text stays readable; centred heading; icon rings or figures in columns split by `border-white/15`.
 - **Role or audience cards** each get an **animated SVG illustration**: an isometric tile in brand tints with one small loop that says what that role does (bars rising, a card sliding to Done, a ring ticking). Draw them in code with theme variables; stop them under reduced motion.
 - **Figures** are only facts about the product (modules, roles, trial days). Never invented customers, logos, testimonials or usage numbers.
-- **Pricing:** centred heading, one card per plan, the featured one `border-primary ring-1`.
-- **End:** a black grain band with one white card holding the logo, the closing line and two actions; then a **black footer** with link columns and the product name set huge in the brand colour along the bottom.
+- **Pricing:** centred heading, a monthly/yearly switch with the real saving, one card per plan (icon chip, price, members pill, "Everything in X, plus:" with only the added items). The featured plan is a black card with the grain.
+- **AI prompt box** (when the product has an assistant): suggestion chips, a textarea whose placeholder types example requests, a thin moving brand line around the box (no blur or glow), and an animated replay of the real assistant chat built from the app's own bubbles, steps, approval card and composer.
+- **End:** a black grain band with one white card holding the logo, the closing line and two actions; then a **black footer** with link columns and a thin copyright row. No giant wordmark: it gets cut off and reads as a different word.
 - **Legal pages** (privacy, terms, refunds) use the same header and footer around a white `max-w-3xl` reading column: brand eyebrow, big bold title, a "Last updated" pill, a rule, then prose with brand list markers. No card around the text.
 - Grid containers need `[&>*]:min-w-0` so scrolling tab tracks don't widen the page on phones.
