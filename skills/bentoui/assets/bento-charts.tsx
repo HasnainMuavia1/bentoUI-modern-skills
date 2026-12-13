@@ -13,7 +13,7 @@
  *  - Donut / DonutBreakdown: thick ring, rounded segment ends with real gaps, hatched track, big centre figure.
  *  - RankList: round rank marks (leader in brand), pill bars on hatched tracks.
  *  - SegmentBar + SegmentMeter: a strip of rounded pieces, then rows with count, share and a pill meter.
- *  - Gauge: big % over a barcode of thin pill ticks (amber -> brand).
+ *  - Gauge: big % over a barcode of thin pill ticks (light brand tint -> brand).
  *  - ProgressRing, ProgressBar, Sparkline: the small inline marks, same grammar (thick ring, hatched track, haloed end dot).
  * Lines share the bars' grammar: hatched pill tracks per period, the focused one tinted in the brand colour.
  * Responsive: drawn in measured pixels; x labels thin out and never collide with the focused label; tooltips flip
@@ -127,8 +127,11 @@ export function TrendChart({ kind, series, points, format, tickFormat = format, 
   const top = ticks.at(-1)!;
   const tickLabels = ticks.map(tickFormat);
   const W = Math.max(width, 120), H = height;
+  const s0v = points.map((p) => p.values[series[0]?.key ?? ""] ?? 0);
   const avgGutter = kind === "bars" && series.length === 1 && !values.every((v) => !v) && points.length > 1;
-  const left = Math.max(Math.max(...tickLabels.map((t) => t.length)) * 7 + 16, avgGutter ? 30 + Math.max(...tickLabels.map((t) => t.length)) * 7 : 0);
+  const avgText = avgGutter ? `Avg ${format(s0v.reduce((a, v) => a + v, 0) / s0v.length)}` : "";
+  // The axis gutter fits the longest tick label, and the Avg pill when there is one, so nothing is cut at the edge.
+  const left = Math.max(Math.max(...tickLabels.map((t) => t.length)) * 7 + 16, avgGutter ? avgText.length * 7 + 18 : 0);
   const band0 = n ? (W - left - 6) / n : W;
   // Category labels ("31–60 days") wrap onto two lines when that lets every bar keep its label; dates are thinned instead.
   const lines = points.map((p) => wrap(p.label));
@@ -177,7 +180,7 @@ export function TrendChart({ kind, series, points, format, tickFormat = format, 
           {ticks.map((t, i) => (
             <g key={t}>
               <line x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} stroke="color-mix(in srgb, var(--foreground) 12%, transparent)" strokeDasharray={t === 0 ? undefined : "2 5"} />
-              {!(showAvg && Math.abs(y(t) - y(avg)) < 14) && <text x={P.l - 10} y={y(t)} dy="0.32em" textAnchor="end" className="fill-muted-foreground text-xs font-medium tabular-nums">{tickLabels[i]}</text>}
+              {!(showAvg && Math.abs(y(t) - y(avg)) < 20) && <text x={P.l - 10} y={y(t)} dy="0.32em" textAnchor="end" className="fill-muted-foreground text-xs font-medium tabular-nums">{tickLabels[i]}</text>}
             </g>
           ))}
           {points.map((p, i) => (i === focus || (showLabel(i) && (focus === null || twoLine || Math.abs(x(i) - x(focus)) >= longest * 7 + 10))) && (
@@ -239,7 +242,7 @@ export function TrendChart({ kind, series, points, format, tickFormat = format, 
       )}
       {showAvg && width > 0 && (
         <span className="pointer-events-none absolute z-10 -translate-y-1/2 rounded-full bg-inverted px-2 py-0.5 text-xs font-bold whitespace-nowrap text-inverted-foreground tabular-nums shadow-xs"
-          style={{ top: y(avg), right: `calc(100% - ${P.l - 4}px)` }}>Avg {tickFormat(avg)}</span>
+          style={{ top: y(avg), right: `calc(100% - ${P.l - 4}px)` }}>{avgText}</span>
       )}
       {empty && width > 0 && (
         <div className="pointer-events-none absolute inset-x-0 grid place-items-center" style={{ left: P.l, top: P.t, height: plotH }}>
@@ -417,7 +420,7 @@ export function SegmentBar({ parts }: { parts: { key: string; value: number; col
 
 // ------------------------------------------------------------------------------------------------ gauge
 /** Tick gauge for one percentage (bento): a big figure over a barcode of thin pill ticks, filled up to the value and
- *  shading from amber to the brand orange; the rest hatched-light. */
+ *  shading from a light tint to the full brand colour; the rest hatched-light. */
 export function Gauge({ value, label, sub }: { value: number | null; label: string; sub?: string }) {
   const v = Math.max(0, Math.min(100, value ?? 0));
   const TICKS = 36;
@@ -430,7 +433,7 @@ export function Gauge({ value, label, sub }: { value: number | null; label: stri
           const on = value !== null && at <= v;
           return (
             <span key={i} className={cx("w-full max-w-[5px] rounded-full", on ? "h-full" : "h-[70%] bg-foreground/10")}
-              style={on ? { background: `color-mix(in srgb, var(--primary) ${Math.round(35 + (i / TICKS) * 65)}%, #f5b544)` } : undefined} />
+              style={on ? { background: `color-mix(in srgb, var(--primary) ${Math.round(40 + (i / TICKS) * 60)}%, var(--card))` } : undefined} />
           );
         })}
       </div>

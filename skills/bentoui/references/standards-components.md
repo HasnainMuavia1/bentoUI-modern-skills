@@ -654,6 +654,57 @@ Hugeicons is only in those 4 files today (`app-header`, `app-sidebar`, `mobile-d
 - Form errors: `FormErrorSummary`, field `error`, and `aria-invalid` on controls.
 - Action failures: `toast.error(getApiError(err).message)`.
 
+## 18. Calendars and date navigation
+
+- **The month grid is a bento tile:** `rounded-[1.75rem] bg-card shadow-tile`, weekday header `text-xs font-bold uppercase tracking-[0.08em]` (weekends muted), cells `border-border/60 p-2`, the last row without a bottom border.
+- Day numbers `font-bold text-foreground`; days outside the month fade their *content* (`[&>*]:opacity-45`), not the cell. **Today** is a `bg-primary` round number on an `bg-accent/40` cell.
+- Non-working days use `bg-hatch` (the same stripe as chart tracks), not a flat grey that looks disabled.
+- Events are `rounded-full` chips (`text-xs font-medium`, tinted by type, dashed border when pending); "+N more" is bold muted text; holidays are `rounded-full bg-warning-soft font-bold` chips. Legend swatches are pills too.
+- **Date navigation is a real filter, never bare text between two ghost arrows.** One white bordered pill track: `‹` · **month button** (calendar icon in brand, bold label, chevron) · `›`, then a **Today** pill (disabled when already on the current month). The month button opens a popover with a year stepper and a 3×4 grid of month pills (selected = solid brand pill, current month = accent pill). On phones the track takes the full width.
+- List and report pages that filter by time use the shared date-range filter pill (presets + calendar), not two loose date inputs.
+- Workspace sizing: §4.6 of standards-shell (the grid fills the viewport on desktop; phones get a day list).
+
+## 18b. Toolbar control height
+
+Two densities, shared by buttons, inputs, selects and search fields (design systems such as Halstack and Cognite Aura use the same 36/40 pair):
+
+- **Forms and panels: 40px** (`h-10`; `btn` md is `min-h-10`). A button beside a field in a side panel (New chat + Search chats) has the same 40px.
+- **Toolbars: 36px** for search fields, selects, filter pills, segmented tracks (`h-9 p-0.5`, items `h-full`) and small buttons; `pointer-coarse:h-11/h-12` on touch. Replace hand-sized `cx(input, "h-8 …")` with the shared small recipe.
+
+## 18c. Disabled, tabs and filter rows
+
+- **Disabled:** solid neutral, not opacity. `btn` primary/secondary/dark/danger add `disabled:bg-muted disabled:text-muted-foreground`; ghost adds `disabled:bg-muted/60 disabled:text-muted-foreground`. Global CSS: `button[role=switch]:disabled` grey (`color-mix(var(--foreground) 16%, var(--card))`, 42% when on); `input[type=checkbox|radio]:disabled { accent-color: #a1a1aa }`. A disabled group greys its text (`text-muted-foreground`), never `opacity-60` on the whole block.
+- **Page tabs** (`Tabs`): white pill track `w-fit rounded-full border-black/[0.06] bg-card p-1 shadow-xs`, items `h-9 px-4 font-medium text-foreground/70`, open tab `bg-primary text-primary-foreground font-bold` with a soft shadow. Horizontal scroll on phones.
+- **Filter rows:** only filter pills (`SelectFilter`, `DateRangeFilter`, `MonthFilter`, async person pill) and segmented controls. Search `rg '<Select className="h-[89]' -g '*.tsx'` and `rg 'cx\(select, "h-9 w-' -g '*.tsx'` in page toolbars and convert them.
+
+## 19. Consistency sweep (run it on every loop, no need to ask)
+
+After the shell and shared components are restyled, run these searches over `src` and fix every hit in the shared recipe first. They are the leftovers that make an app look half-restyled. Each line: what to search, what it should become.
+
+| Search | Becomes |
+|---|---|
+| `rg "rounded-(lg\|xl) border border-border bg-popover" -g '*.tsx'` | popover recipe `rounded-[1.25rem] border-black/[0.05] bg-popover shadow-dropdown` |
+| `rg "shadow-(lg\|xl\|2xl)\b" -g '*.tsx'` | `shadow-dropdown` (popovers), `shadow-modal` (dialogs), `shadow-tile` (tiles) |
+| `rg "animate-spin rounded-full border" -g '*.tsx'` | one `spinner` recipe (sizes xs/sm/md, `border-t-primary`); `Loading` uses it |
+| `rg "animate-pulse" -g '*.tsx'` | one skeleton look: `animate-pulse rounded-xl bg-muted` (pills for text lines) |
+| `rg "rounded(-md)? (border )?bg-muted px-1" -g '*.tsx'` | chips are `rounded-full`; meta chips white bordered pills |
+| `rg "font-semibold tracking-wide uppercase" -g '*.tsx'` | status pills `rounded-full font-bold` tinted by tone |
+| `rg "border-(sky\|rose\|amber)-500/30 bg-" -g '*.tsx'` | `alert(tone)` / soft semantic tokens (`bg-info-soft`, `bg-warning-soft`, `bg-destructive/8`) |
+| `rg "text-(emerald\|rose)-[67]00" -g '*.tsx'` | `text-success` / `text-destructive` (money up/down, states) |
+| `rg "violet\|indigo\|purple\|#4285f4\|#9b72cb" src` | the brand. **No second brand colour for AI features**: AI buttons, rings, shimmers and caret use `--primary` |
+| `rg "conic-gradient\|linear-gradient" src` | flat brand or a single-hue shimmer; no rainbow rings |
+| `rg "blur-\[" -g '*.tsx'` | remove glows behind heroes and products |
+| `rg "btn\(.*\), \"[^\"]*rounded-(lg\|xl)" -g '*.tsx'` | drop the override: buttons stay pills, also on landing pages |
+| `rg "bg-white\|text-black" -g '*.tsx'` | tokens (`bg-card`, `text-foreground`) so dark mode works; paper previews excepted |
+| `rg "rounded-lg border (border-border )?p-" -g '*.tsx'` | inner panels `rounded-2xl`, tiles `rounded-[1.75rem]` |
+| `rg "<kbd className=\"rounded " -g '*.tsx'` | `rounded-md` key caps |
+| `rg "\"✓\"\|>✓<\|● " -g '*.tsx'` | icons from the icon set, not text glyphs |
+| `rg "disabled:opacity-50\|&& \"opacity-60\"" -g '*.tsx' -g '*.ts'` | solid neutral disabled states (§18c) |
+| `rg "border-input bg-background" -g '*.tsx'` | white fields `border-(--control-edge) bg-card` |
+| `rg "font-normal" src/components/styles.ts` | filter pills and controls `font-medium text-foreground` on a white bordered pill, so filters are visible |
+
+Count the hits before and after and report both. A recipe that is copied by hand in many files (`cx(input, "h-8 …")`, a hand-made switch) becomes a shared size variant or component.
+
 ## Known leftovers (inconsistent in code as of 147886d6)
 
 1. **Lucide is in 95 files**, including the core `components/ui/*`, `data-table/*`, `forms/form-page.tsx`, `dashboard/*` and toasts. Hugeicons is only in the 4 shell files. `RowAction.icon` and `MetricStripItem.icon` are typed `LucideIcon`.

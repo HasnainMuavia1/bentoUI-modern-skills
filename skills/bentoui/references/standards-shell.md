@@ -198,7 +198,7 @@ This is `surfaceCard` in `src/lib/ui/surface.ts` and `card` in `src/components/d
   - It carries `#app-sidebar` (the warm rail wash).
 - **No top dead space.** On desktop the brand is in the header, so the nav starts straight away (`px-3 py-4 space-y-5`). The workspace block (logo tile `size-11 rounded-full bg-white ring-1 ring-sidebar-border` with the `<Wordmark compact/>`, workspace name `text-[0.95rem] font-semibold` and store name `text-xs`) is `lg:hidden`, so it shows only in the phone drawer.
 - **Section headings.** Uppercase headings (recipe in §2) sit in a `min-h-9` row. Sections after the first are split by `border-t border-sidebar-border/80 pt-4`.
-- **Collapse toggle.** Preferred (EMS restyle): pinned to the **bottom** of the sidebar tile, a full-width nav-style row (`h-10 rounded-full px-3.5 text-md font-medium`, icon 18px, label "Collapse sidebar", icon only in the rail with a right-side tooltip). Never in the header. Older layout: it sits on the **first heading row** (`SidebarToggle`: `size-8 rounded-full text-sidebar-foreground/60`, « or » glyph at 18px, `hidden lg:flex`). When collapsed it heads the rail in its own `pt-3` row.
+- **Collapse toggle.** Preferred (EMS restyle, 1.3): the **first row at the top** of the sidebar tile with a hairline `border-b` below it, a full-width nav-style row (`h-10 rounded-full px-3.5 text-md font-medium`, icon 18px, label "Collapse sidebar", icon only in the rail with a right-side tooltip). Never in the header. Older layout: it sits on the **first heading row** (`SidebarToggle`: `size-8 rounded-full text-sidebar-foreground/60`, « or » glyph at 18px, `hidden lg:flex`). When collapsed it heads the rail in its own `pt-3` row.
 - **Active item.** The inverted pill (`pillActive`):
 
   ```
@@ -218,6 +218,63 @@ This is `surfaceCard` in `src/lib/ui/surface.ts` and `card` in `src/components/d
 - **Menus stay on screen.** The flyout's top is clamped to `max(12, min(top, innerHeight - 12 - height))`. It gets `max-height: calc(100dvh - 24px)` and scrolls if it is taller.
 
 ---
+
+### 4.4 Breadcrumbs: one trail, current page obvious
+
+- **One trail per page.** The shell's breadcrumb row is the only one on tablet and desktop. A page must not print its own "project › list" crumb under it. If the page needs the location on phones (where the shell row is hidden), render it with `md:hidden` (or `md:invisible` when it also holds actions).
+- **Complete:** Home icon › every ancestor › current page. Put intermediate levels (project, list, parent) into the trail itself instead of inventing a second one.
+- **Look: one white pill track** (`rounded-full border-black/[0.06] bg-card p-0.5 shadow-xs`, `text-sm font-medium`):
+  - Home is a round icon button (`size-7 rounded-full`, icon 15px stroke 2, `hover:bg-accent hover:text-primary`), with a tooltip and `aria-label`;
+  - ancestors are quiet pill links (`h-7 rounded-full px-2.5 text-foreground/65 hover:bg-muted`);
+  - separators are 12px chevrons (stroke 2) at 30% foreground; chevrons read as direction better than slashes or arrows;
+  - the **current page is a brand-tinted pill** (`bg-accent text-accent-foreground font-bold`, `aria-current="page"`, not a link).
+  Plain grey text crumbs with a bold last word were rejected as dull and hard to scan.
+- Truncate long items (`max-w-48 truncate`, current `max-w-72`); never wrap the trail onto two lines.
+
+### 4.5 Detail pages: hierarchy, not a grey sheet
+
+A record page (task, deal, employee, invoice) is the page users stare at longest. It must say *what it is*, *what state it is in* and *what to do next* at a glance.
+
+- **Everything sits on white tiles, never directly on the grey canvas.** Typical stack, `gap-[var(--page-gap)]` between tiles:
+  1. **Hero tile** (`rounded-[1.75rem] border-black/[0.04] bg-card shadow-tile px-5 pt-4 pb-5`): title (`text-[1.6rem] font-bold`), a row of **coloured** state pills (status, priority, due), the primary action(s) (timer, approve, send). This is the first thing the eye lands on.
+  2. **Details tile** with a visible `Details` heading (`text-[1.05rem] font-bold`), label/value grid, rows `rounded-xl hover:bg-muted/60`.
+  3. **Content tile(s)**: description, line items, notes, each with its own heading.
+  4. **Tabs tile** for subtasks / files / history: pill tabs, active `bg-accent font-bold text-accent-foreground`.
+  5. **Side panel** (activity, comments) as its **own rounded tile** on `lg`, beside the main column with the same gap. Do not glue it flush to the canvas edge with `rounded-none` and negative margins.
+- **Colour carries meaning, not decoration** (60-30-10): neutrals ~60-80%, the brand on the primary action and the selected/active things, semantic hues on states. A status chip that is grey (`TO DO` in slate) is fine *only* when the other states are coloured; a page where every chip, label and button is grey is rejected.
+- **Three text tiers only:** foreground bold for titles and values, `text-foreground/70` medium for labels, `text-muted-foreground` for timestamps and hints. Do not drop below that.
+- **State pills** are `rounded-full h-7 px-3 text-xs font-bold`, tinted by tone; secondary meta chips are white `border border-border bg-card` pills, not `rounded-md bg-muted`.
+- **Inner panels** inside a tile (timer, summary strip) are `rounded-2xl bg-muted/60` with a round accent icon chip (`size-10 rounded-full bg-accent text-accent-foreground`), never a second bordered card (no cards three deep).
+
+### 4.6 Workspace pages fill the viewport
+
+Calendars, boards (kanban), schedules, chat, maps and editors are *workspaces*: the content **is** the page. On desktop they stretch to the bottom of the canvas instead of ending halfway with grey below.
+
+- The shell `<main>` is a flex column (`flex flex-1 flex-col lg:min-h-0 lg:overflow-y-auto`). The workspace tile takes `flex-1` with a sane minimum (`min-h-[34rem]`) so short screens scroll rather than squash.
+- Inside, the repeating rows share the height: month grids use `grid flex-1 auto-rows-fr grid-cols-7` (six equal week rows); boards use `flex-1 min-h-0` columns that scroll inside themselves.
+- Headers, toolbars and legends are `flex-none`.
+- Below `lg` (where the page scrolls as a whole) and on phones the workspace keeps its natural height; phones get a list/agenda version instead of a squeezed grid.
+- Reading pages (forms, settings, articles) do **not** stretch: they keep their natural height and a readable max width.
+- **Apply it globally, not page by page.** Give the shell main a class (`app-main`) and let the page's last tile grow on desktop:
+
+```css
+@media (min-width: 1024px) {
+  .app-main > :last-child:not([data-natural]):is([class*="shadow-tile"], [class*="rounded-[1.75rem]"]) { flex-grow: 1; }
+  .app-main > :last-child:not([data-natural]):is(div, section, form):not([class*="grid"]):not([class*="flex-row"])
+    :has(> :last-child[class*="shadow-tile"]) { flex-grow: 1; display: flex; flex-direction: column; }
+  /* …and that wrapper's last tile grows too */
+}
+```
+
+  Detail pages with a side panel: the main column gets `lg:min-h-full` and its last tile `lg:flex-1`, so both columns end at the same line. `audit.js` reports `page-not-filling-viewport` when content stops more than 120px above the canvas bottom.
+
+### 4.7 Auth pages (sign in, sign up, reset, invite)
+
+- Framed grey canvas `min-h-dvh bg-background p-2 sm:p-3 lg:p-4`, a grid `lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-3`.
+- **Form tile** (white, `rounded-[1.75rem] lg:rounded-[2rem] shadow-tile`): product mark + name at the top, the form centred in a `max-w-[24rem]` column (`36rem` for multi-field sign-up), a quiet footer (security note, Privacy, Terms, ©).
+- **Showcase tile** (`lg` only, `aria-hidden`): a small bento of what the product does: one inverted headline tile and 3-4 feature tiles, each with a round accent icon chip and a decorative mini chart in the bento chart grammar (hatched pill columns, hatched progress bars). No screenshots, no figures, no gradients or blurred glows.
+- Phones show the form tile only. Heading `text-[1.85rem] font-bold`, inputs 16px.
+- Onboarding / setup wizards use the same canvas with the product mark row and a white step tile; step markers are round, done steps show a check **icon** (not a "✓" glyph).
 
 ## 5. Mobile and breakpoints
 

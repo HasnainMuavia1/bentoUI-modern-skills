@@ -154,6 +154,20 @@ Separate tiles for header, sidebar and canvas, an inverted active pill, a warm g
 </tr>
 </table>
 
+### <img src="https://api.iconify.design/hugeicons/paint-board.svg?color=%230B7A71" width="22" align="top" /> Any brand colour: chart schemes
+
+The same chart code with only `--primary` and the chart tokens swapped. Light and dark.
+
+<table>
+<tr><td><img src="docs/screenshots/schemes/charts-ember.webp" alt="Charts in an orange scheme" /></td><td><img src="docs/screenshots/schemes/charts-iris.webp" alt="Charts in an indigo scheme" /></td></tr>
+<tr><td><img src="docs/screenshots/schemes/charts-lagoon.webp" alt="Charts in a teal scheme" /></td><td><img src="docs/screenshots/schemes/charts-grove.webp" alt="Charts in a green scheme" /></td></tr>
+<tr><td><img src="docs/screenshots/schemes/charts-ember-dark.webp" alt="Orange scheme, dark mode" /></td><td><img src="docs/screenshots/schemes/charts-iris-dark.webp" alt="Indigo scheme, dark mode" /></td></tr>
+</table>
+
+<table>
+<tr><td><img src="docs/screenshots/schemes/bars-rosewood.webp" alt="Bar chart, rose scheme" /></td><td><img src="docs/screenshots/schemes/bars-lagoon-dark.webp" alt="Bar chart, teal scheme, dark" /></td><td><img src="docs/screenshots/schemes/bars-grove-dark.webp" alt="Bar chart, green scheme, dark" /></td></tr>
+</table>
+
 ### <img src="https://api.iconify.design/hugeicons/analytics-up.svg?color=%230B7A71" width="22" align="top" /> KPI tiles
 
 <img src="docs/screenshots/kpis.webp" alt="KPI tiles with icon chips and delta pills" />

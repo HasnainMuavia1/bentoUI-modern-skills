@@ -119,6 +119,57 @@
   const imgs = [...document.querySelectorAll("img")].filter(visible).filter((i) => !i.alt && i.getAttribute("role") !== "presentation").map((i) => i.src.split("/").pop());
   add("img-missing-alt", imgs);
 
+  // 10. More than one breadcrumb trail visible, or the current crumb not emphasised.
+  const trails = [...document.querySelectorAll("nav")].filter(visible)
+    .filter((n) => /bread|location|trail/i.test(n.getAttribute("aria-label") || ""));
+  if (trails.length > 1) add("duplicate-breadcrumb", trails.map(label));
+  const weakCrumb = trails.map((n) => {
+    const items = [...n.querySelectorAll("a, span")].filter((e) => visible(e) && !e.children.length && e.textContent.trim());
+    const last = items[items.length - 1];
+    return last && parseInt(getComputedStyle(last).fontWeight, 10) < 600 ? `${label(n)} → "${last.textContent.trim()}" weight ${getComputedStyle(last).fontWeight}` : null;
+  }).filter(Boolean);
+  add("breadcrumb-current-not-bold", weakCrumb);
+
+  // 11. Page headings or content sitting straight on the grey canvas (no tile) below the page header.
+  const canvas = document.querySelector(".bento-canvas, main");
+  const bgOf = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c && c !== "rgba(0, 0, 0, 0)" && c !== "transparent") return c; } return getComputedStyle(document.body).backgroundColor; };
+  const canvasBg = canvas ? bgOf(canvas) : null;
+  const onCanvas = canvasBg ? [...document.querySelectorAll("main h2, main h3, main dl, main table")].filter(visible)
+    .filter((el) => bgOf(el) === canvasBg)
+    // a group label above a grid of tiles is fine; content itself on the canvas is not
+    .filter((el) => !(/^H[23]$/.test(el.tagName) && el.closest("section, div")?.querySelector("[class*=shadow-tile], [class*='rounded-[1.75rem]'], [class*=rounded-3xl]")))
+    .map(label) : [];
+  add("content-on-canvas", onCanvas);
+
+  // 12. A second hue family on brand-type surfaces (violet/indigo buttons in a non-violet brand).
+  // Normalise any CSS colour (rgb, oklab, oklch, color-mix) to [r, g, b, a] through a 1x1 canvas.
+  const cv = document.createElement("canvas"); cv.width = cv.height = 1; const cx2 = cv.getContext("2d", { willReadFrequently: true });
+  const rgba = (c) => { cx2.clearRect(0, 0, 1, 1); cx2.fillStyle = "#000"; cx2.fillStyle = c; cx2.fillRect(0, 0, 1, 1); const d = cx2.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  const hueOf = (c) => { const [r0, g0, b0, al] = rgba(c); if (al < 0.5) return null; const [r, g, b] = [r0 / 255, g0 / 255, b0 / 255];
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b); if (mx - mn < 0.15) return null;
+    const h = mx === r ? (g - b) / (mx - mn) : mx === g ? 2 + (b - r) / (mx - mn) : 4 + (r - g) / (mx - mn); return (h * 60 + 360) % 360; };
+  const primary = document.querySelector("button[class*='bg-primary'], a[class*='bg-primary']");
+  const brandHue = primary ? hueOf(getComputedStyle(primary).backgroundColor) : null;
+  if (brandHue != null) {
+    const off = [...document.querySelectorAll("button, a[role=button]")].filter(visible).filter((el) => {
+      const h = hueOf(getComputedStyle(el).backgroundColor); if (h == null) return false;
+      const d = Math.min(Math.abs(h - brandHue), 360 - Math.abs(h - brandHue));
+      return d > 60;
+    }).map((el) => `${label(el)} ${getComputedStyle(el).backgroundColor}`);
+    add("second-brand-colour", off);
+  }
+
+  // 13. Pages that stop well above the bottom of the canvas on desktop (bare grey below while the sidebar runs on).
+  if (!phone && innerWidth >= 1024) {
+    const main = document.querySelector("main");
+    if (main && main.scrollHeight <= main.clientHeight + 2) {
+      const kids = [...main.children].filter(visible);
+      const bottom = Math.max(0, ...kids.map((k) => k.getBoundingClientRect().bottom));
+      const gap = Math.round(main.getBoundingClientRect().bottom - bottom);
+      if (gap > 120) add("page-not-filling-viewport", [`content ends ${gap}px above the canvas bottom; let the last tile grow (flex-1)`]);
+    }
+  }
+
   report.ok = report.issues.length === 0;
   report.summary = report.ok ? "clean" : report.issues.map((i) => `${i.rule}:${i.count}`).join(", ");
   return report;
