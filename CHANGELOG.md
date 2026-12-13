@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1
+
+- Landing pages: every section kept and built from bento tiles (pill header, hero tile, heading tiles, mixed-span feature grid with one accent tile, pricing tiles, dark CTA tile, footer tile). New rule against grey section bands.
+- Auth screens: one large centred card, no showcase grid; 48px login fields.
+
 ## 1.3.0 · 2026-12-13
 
 Hierarchy, workspace pages and a consistency sweep the loop runs on its own.
