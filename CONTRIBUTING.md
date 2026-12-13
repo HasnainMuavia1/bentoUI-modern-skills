@@ -40,3 +40,15 @@ Please don't open a public issue. Email the maintainer through the contact on [h
 ## Code of conduct
 
 By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## How changes land
+
+`main` is protected. Nobody pushes to it directly, maintainers included.
+
+1. Fork the repo, or create a branch if you are a collaborator: `git checkout -b fix/short-name`.
+2. Make the change. If it affects the skill, update `CHANGELOG.md` and bump the version in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
+3. Open a pull request against `main`. The template asks what changed and how you checked it.
+4. CI must pass (`validate` and `CodeQL`), every review thread must be resolved, and a code owner must approve. New pushes dismiss earlier approvals.
+5. A maintainer squash-merges. The branch is deleted automatically.
+
+Security problems go through private reporting, not issues: see [SECURITY.md](SECURITY.md).

@@ -18,7 +18,7 @@ Hierarchy, workspace pages and a consistency sweep the loop runs on its own.
 - Fill-the-viewport as a global shell rule (`app-main` last tile grows) plus `page-not-filling-viewport` in the audit.
 - Kanban columns and chat panes are white tiles; one 36px toolbar control height; title and icon actions on one row.
 - Disabled states are solid neutrals (no faded brand); page tabs are a white pill track with a solid brand active tab; filter rows use filter pills only; fields and inner panels inside tiles are white.
-- `main` is protected: changes land through pull requests.
+- Collaboration and security: `main` protected (PRs only, one code-owner approval, resolved threads, required checks, no force-push or deletion); SECURITY.md with private vulnerability reporting; CODEOWNERS; Dependabot for Actions; CodeQL; workflows on least-privilege tokens with Actions pinned to commit SHAs; squash merges with automatic branch deletion.
 
 ## 1.2.0 · 2026-12-13
 
