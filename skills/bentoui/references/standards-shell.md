@@ -270,10 +270,11 @@ Calendars, boards (kanban), schedules, chat, maps and editors are *workspaces*: 
 
 ### 4.7 Auth pages (sign in, sign up, reset, invite)
 
-- Framed grey canvas `min-h-dvh bg-background p-2 sm:p-3 lg:p-4`, a grid `lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-3`.
-- **Form tile** (white, `rounded-[1.75rem] lg:rounded-[2rem] shadow-tile`): product mark + name at the top, the form centred in a `max-w-[24rem]` column (`36rem` for multi-field sign-up), a quiet footer (security note, Privacy, Terms, ©).
-- **Showcase tile** (`lg` only, `aria-hidden`): a small bento of what the product does: one inverted headline tile and 3-4 feature tiles, each with a round accent icon chip and a decorative mini chart in the bento chart grammar (hatched pill columns, hatched progress bars). No screenshots, no figures, no gradients or blurred glows.
-- Phones show the form tile only. Heading `text-[1.85rem] font-bold`, inputs 16px.
+- **Split layout.** `min-h-dvh bg-card p-2 sm:p-3`, grid `lg:grid-cols-[0.94fr_1.06fr] gap-3`. No grey canvas and no card floating on one.
+- **Form side:** one bordered tile (`rounded-[1.75rem] border border-black/[0.08]`, no shadow). Top row: logo + product name on the left, a **Back** pill (`rounded-full border`, back icon) to the public site on the right. The form sits in a `max-w-[24rem]` column, centred vertically. Heading `text-[2.2rem] font-bold`; fields and the submit button are 48px (`h-12 text-base`). Below: Privacy and Terms as quiet links. Nothing else: no feature list, no stats, no testimonial.
+- **Brand panel** (`lg` only): a black tile (`rounded-[1.75rem] bg-black text-white`) filled with a **grain gradient** in the brand colours (for an orange brand: `#FFFFFF`, `#FC7819`, `#CC4A06`, `#FFFFFF`, `shape="corners"`, from `@paper-design/shaders-react`), still under reduced motion. One large headline (`text-[3.6rem] xl:text-[4.6rem] font-bold leading-[0.98]`) and at most one link. Put the shader in one shared `Grain` component; the landing page reuses it.
+- **Social sign-in that isn't built yet** stays visible but disabled: `aria-disabled="true"`, `cursor-not-allowed bg-muted text-muted-foreground`, and a tooltip "Coming soon: Google sign-in will be integrated". Never a button that silently does nothing.
+- Phones show the form tile only.
 - Onboarding / setup wizards use the same canvas with the product mark row and a white step tile; step markers are round, done steps show a check **icon** (not a "✓" glyph).
 
 ## 5. Mobile and breakpoints
@@ -421,13 +422,17 @@ bg-background/90 backdrop-blur-md
    - The non-framed sidebar's edge toggle sits at `left-[14.5rem]`, while the aside is `15.5rem` wide, even though its comment says it is centred on the border.
 
 
-## 4.8 Landing pages
+## 4.8 Landing pages and public pages
 
-The public page follows the same bento rules as the app: grey canvas, white tiles, `gap-4`/`gap-5` between them, nothing on the bare canvas but tiles.
+The public site is a **white page with black brand bands**, in the same colours as the sign-in brand panel. It is not the app's grey canvas: scope white tokens to the public pages (`.site { --background: #fff; --muted/--secondary: a faint brand tint; }`, light theme only) so product previews and chips inside them are white too.
 
-- **Header:** a floating pill (`sticky top-3`, `rounded-full bg-card/95 shadow-tile backdrop-blur`, `h-16`), logo left, section links centred (`h-10 rounded-full font-semibold text-foreground/70`), one primary **Log in** button (`h-12 px-7`). On phones the links move into a rounded dropdown tile.
-- **Hero:** one large tile with the headline, two actions, success-tinted check pills and the product preview, with a faint brand radial at the bottom.
-- **Sections:** a `HeadTile` (eyebrow pill in `bg-accent`, bold title, lead, then tabs/actions) followed by content tiles. Tabs are the white pill track with a solid brand active tab. Feature grids mix spans (`lg:grid-cols-12` or `-4`) and include one accent tile (`bg-primary text-primary-foreground`) or one dark tile, never more. Product previews sit in a tile with `bg-accent/40`, not grey.
-- **Pricing:** an intro tile plus one tile per plan; the featured plan gets `ring-2 ring-primary` and an inline "Most popular" pill.
-- **End:** a dark call-to-action tile and a footer tile (link columns plus a legal row).
+- **Header** (shared by every public page): full-width `sticky top-0 bg-card/95 backdrop-blur`, `h-18`, a bottom border that appears once scrolled. Logo left, section links centred, theme toggle, one primary **Log in** button. Links are absolute (`/#pricing`) so the same header works on legal pages. On phones the links move into a dropdown tile.
+- **Hero:** no box around it. Big headline on the left (`text-[4.8rem] font-bold tracking-[-0.045em]`, the last phrase in the brand colour, the logo inline), lead and two actions on the right, a "New" pill above. Then a **black band** with the grain and a small notch label, holding the product window: a white tile with a tab row of the product's modules (active tab: brand underline, bold) and the real product view for each.
+- **Sections** alternate white and black. White sections: eyebrow in the brand colour, a heading of `text-[3.3rem]` on the left, the lead and a "more" link on the right, then cards (`rounded-[1.5rem] border`, visual on top, title and text below). Black sections: grain in its **dark tone** (no white in the gradient) so white text stays readable; centred heading; icon rings or figures in columns split by `border-white/15`.
+- **Role or audience cards** each get an **animated SVG illustration**: an isometric tile in brand tints with one small loop that says what that role does (bars rising, a card sliding to Done, a ring ticking). Draw them in code with theme variables; stop them under reduced motion.
+- **Figures** are only facts about the product (modules, roles, trial days). Never invented customers, logos, testimonials or usage numbers.
+- **Pricing:** centred heading, a monthly/yearly switch with the real saving, one card per plan (icon chip, price, members pill, "Everything in X, plus:" with only the added items). The featured plan is a black card with the grain.
+- **AI prompt box** (when the product has an assistant): suggestion chips, a textarea whose placeholder types example requests, a thin moving brand line around the box (no blur or glow), and an animated replay of the real assistant chat built from the app's own bubbles, steps, approval card and composer.
+- **End:** a black grain band with one white card holding the logo, the closing line and two actions; then a **black footer** with link columns and a thin copyright row. No giant wordmark: it gets cut off and reads as a different word.
+- **Legal pages** (privacy, terms, refunds) use the same header and footer around a white `max-w-3xl` reading column: brand eyebrow, big bold title, a "Last updated" pill, a rule, then prose with brand list markers. No card around the text.
 - Grid containers need `[&>*]:min-w-0` so scrolling tab tracks don't widen the page on phones.
