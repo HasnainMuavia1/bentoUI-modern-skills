@@ -1,6 +1,6 @@
 {
   "name": "bentoui",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "bentoUI: a modern bento design system skill for Claude Code. Satoshi type, separated rounded tiles, inverted pill actions, real logos, compact charts and a responsive page-by-page audit loop that misses no page.",
   "author": {
     "name": "Hasnain Muavia",

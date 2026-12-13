@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.3
+
+- Auth screens: split layout (bordered form tile with logo and Back pill, black brand panel with a grain gradient). Unbuilt social sign-in is disabled with a "Coming soon" tooltip.
+- Landing and public pages: white page with black grain bands, a shared full-width header and black footer, hero without a box, animated SVG illustrations for role cards, legal pages on the same shell.
+- New rules against boxes and glows on public pages and against invented proof (logos, testimonials, numbers).
+
 ## 1.3.2
 
 - AI assistant mark animated everywhere from the shared `Icon` (breathing ring, orbiting orb, thinking arc, glow); typing greeting with a brand caret.
