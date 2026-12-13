@@ -76,9 +76,15 @@ For the page it returns:
      - `brand-name-without-logo`
      - `dialog-radius-below-bento`
      - `img-missing-alt`
+     - `duplicate-breadcrumb`, `breadcrumb-current-not-bold`
+     - `content-on-canvas`
+     - `second-brand-colour`
+     - `page-not-filling-viewport`
    - Take a screenshot and judge it against `bento-rules.md`, especially the "rejected before" list. The audit cannot see design quality: tile separation, chart size, spacing, a page looking like a different template.
    - Open the page's dialogs, dropdowns, date pickers, filters and drawer, then audit and screenshot them too. Most inconsistencies hide there.
 3. **Dark mode.** Repeat the screenshot and audit at 390 and 1440.
+   - **Hierarchy check (every page, no need to ask):** is the main content on white tiles, is there exactly one breadcrumb trail with a bold current item, do state and the primary action carry colour, does a workspace page (calendar, board, chat) reach the bottom of the canvas, are filters and date navigation visible pills? (standards-shell §4.4-4.6, standards-components §18.)
+   - **After each shared fix, re-run the consistency sweep** (standards-components §19) and fix new hits without asking.
 4. **Fix.** Edit the shared component or token first, then the page. Keep every prop, handler and data path unchanged.
 5. **Re-check** the widths that failed until the audit is clean and the screenshot looks right. If a check fails three times on the same thing, mark the page `issue` with a note and move on; the final sweep comes back to it.
 6. **Record:**

@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.3.0 · 2026-12-13
+
+Hierarchy, workspace pages and a consistency sweep the loop runs on its own.
+
+- standards-shell §4.4 breadcrumbs: one trail per page, complete, current page bold with `aria-current`.
+- §4.5 detail pages: hero / details / content / tabs / side-panel tiles, colour for state and the primary action (60-30-10), three text tiers, pill state chips.
+- §4.6 workspace pages (calendars, boards, chat, editors) fill the viewport on desktop; reading pages keep natural height.
+- §4.7 auth pages and setup wizards: form tile plus a bento showcase tile.
+- standards-components §18 calendars and date navigation: bento month grid, hatched non-working days, a month filter with a picker.
+- §19 consistency sweep: searches and their fixes for popovers, spinners, skeletons, chips, callouts, semantic money colours, second brand colours for AI, gradients, glows, button radius overrides, `bg-white`, glyph icons and faint filter pills.
+- audit.js: `duplicate-breadcrumb`, `breadcrumb-current-not-bold`, `content-on-canvas`, `second-brand-colour`, `page-not-filling-viewport`.
+- SKILL.md: hierarchy check and consistency sweep are part of every loop step, without asking.
+- README: chart schemes gallery (five brand colours, light and dark).
+- `bento-charts.tsx`: average pill with formatted values, ticks hidden near it, gauge mixes with the card colour.
+- Collapse toggle moves to the **top** of the sidebar; a current panel icon replaces the old glyph; rail icons 22px, stroke 2.1, brand colour, centred; the assistant icon is always brand-coloured with a reduced-motion-safe "thinking" animation.
+- Fill-the-viewport as a global shell rule (`app-main` last tile grows) plus `page-not-filling-viewport` in the audit.
+- Kanban columns and chat panes are white tiles; one 36px toolbar control height; title and icon actions on one row.
+- `main` is protected: changes land through pull requests.
+
 ## 1.2.0 · 2026-12-13
 
 Charts are now part of the restyle, with code to do it.

@@ -76,9 +76,26 @@ The full spec is `bento-prompt-v2.json` in this folder. Read the sections a fix 
 - **Shell duplication** (EMS restyle):
   - the company / workspace block repeated at the top of the sidebar when the header already shows it, plus a "MENU" row: dead space. Show the workspace switcher only when there is more than one workspace;
   - the header brand swapping to the tenant's name. The header always shows the **product** mark and name (e.g. logo + "EMS / Employee management system");
-  - the collapse toggle in the header. It belongs **in the sidebar**, pinned to its bottom edge, labelled "Collapse sidebar" (icon only in the rail);
+  - the collapse toggle in the header. It belongs **in the sidebar, at the top** (first row, a hairline below it), labelled "Collapse sidebar" (icon only in the rail). At the bottom it was missed, and floating dev badges covered it;
   - two back controls on one page (a shell back arrow plus the page's own back link). Keep one: the breadcrumb on desktop, the header back button on phones;
   - an orange gradient or glow behind the shell when the brand is orange.
+- **Too grey to read** (EMS task detail page): title, properties, description and activity all floating on the grey canvas, every chip grey, two breadcrumb trails, the current crumb as faint as its ancestors. Detail pages use white tiles in a clear order (hero, details, content, tabs, side panel) and colour for state and the primary action (standards-shell §4.4-4.5).
+- **Workspace pages that stop halfway** (leave calendar): a month grid ending mid-screen with grey canvas below while the sidebar runs to the bottom. Calendars, boards, chat and editors fill the viewport on desktop (standards-shell §4.6).
+- **Date navigation you can't see:** month name as plain text between two ghost arrows, no way to jump to a month. Use the month filter pill with a picker (standards-components §18).
+- **Filters drawn as faint text:** filter pills in muted 400-weight text on the canvas. Filters are white bordered pills with `font-medium text-foreground`.
+- **A second brand for AI features:** violet buttons, rainbow conic rings and shimmers on the AI assistant inside an orange app. The AI uses the brand colour.
+- **A header pressed to the window edges:** logo and account touching the sides (`px-3`). The desktop header has `lg:px-7` so its edges line up with the inner edges of the canvas tiles below.
+- **Chat and messaging panes on grey** (Messages welcome and conversation, Ooku): conversation panes are `bg-card`; only the canvas around tiles is grey.
+- **Weak section headings** (`text-base font-semibold`): section and tile headings are `text-[1.05rem] font-bold tracking-tight`.
+- **Overrides that cancel a recipe height** (`md:min-h-0` on a button): a field and the button beside it ended up at different heights.
+- **Faint rail icons:** the collapsed rail with thin grey 1.8-stroke icons that looked disabled and sat off-centre. Rail icons are 22px, stroke 2.1, brand-coloured, centred on the rail axis (nav `rail:items-center rail:px-0`, hidden scrollbar).
+- **An old sidebar toggle glyph** («, a bare panel outline). Use a current panel mark: rounded frame, a solid pill for the sidebar, a small chevron pointing where it will go.
+- **The AI entry point blending in:** the assistant's nav icon grey like the rest. It is always the brand colour with a quiet "thinking" animation (tilt plus a breathing brand halo, off under reduced motion).
+- **Grey kanban columns** on the grey canvas: columns are white tiles (`rounded-[1.5rem] shadow-tile`), headers soft `bg-muted/60` with a stage colour pill on top, cards white with a hairline border, empty columns a dashed drop zone filling the column.
+- **Chat and assistant areas on grey:** the conversation pane is white like the history list beside it.
+- **Mixed control heights in one toolbar** (a 32px search next to a 42px segmented control): every toolbar control is 36px (`h-9`), 44-48px on touch.
+- **Action icons on their own row above a title:** dead space. Title and its icon actions share one row (`flex items-start gap-3`, actions `flex-none`).
+- **Hand-rolled leftovers:** `rounded-md` popovers with `shadow-lg`, a dozen spinner variants, `rounded` skeletons, sky/rose/amber callout boxes, emerald/rose money text. Run the consistency sweep (standards-components §19) every loop.
 - **Looks "too AI":**
   - gradients everywhere, glowing borders, emoji;
   - oversized cards and hero blocks;
