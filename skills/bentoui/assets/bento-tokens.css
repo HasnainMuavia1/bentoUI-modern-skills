@@ -33,7 +33,7 @@
  *   5. Neutral dark tokens (.dark)
  *   6. Layout and motion tokens: radius, motion, spacing (--page-pad, --page-gap, --card-pad, --touch-min)
  *   7. Base layer: body type, headings, focus ring, scrollbars, cursor
- *   8. Bento canvas and soft controls (white on the grey canvas, grey inside cards)
+ *   8. Bento canvas and soft controls (white with a visible edge everywhere)
  *   9. Motion: closing animations hold their last frame, view transitions, skeleton shimmer, reduced motion
  *  10. Legibility floor (min 12px desktop, 13-14px phones, 16px inputs) and touch hit areas (44px)
  *  11. Warm wash: canvas, rail and card glow, light + dark
@@ -467,19 +467,13 @@ svg.lucide {
 
 /* ---- 8. Bento canvas and soft controls -------------------------------------------------------------------------------
  * `.bento-canvas` is the rounded grey panel holding the sidebar card and the page. Soft controls (outline/secondary
- * buttons, select pills, search pill) pick their fill from where they sit: WHITE on the grey canvas, GREY inside white
- * cards, sheets, menus and dialogs, so a pill never melts into its surface. The fill is mixed from the foreground, so
- * every palette and dark mode get the same contrast; --control-edge is a hairline round each pill.
+ * buttons, select pills, search pill, inputs) are WHITE everywhere with a visible hairline edge. A grey control fill
+ * inside white cards was tried and rejected: fields read as disabled. --control-edge uses --border-strong so the edge
+ * shows on white; in dark mode --card and --border-strong come from the dark palette.
  * Use: `bg-control hover:bg-control-hover border border-(--control-edge)`. */
 body {
-  --control: color-mix(in srgb, var(--foreground) 6%, var(--card));
-  --control-edge: color-mix(in srgb, var(--foreground) 10%, transparent);
-}
-.bento-canvas {
   --control: var(--card);
-}
-.bento-canvas :where([class*="bg-card"], [class*="bg-surface"], [class*="bg-popover"], [role="dialog"], [data-slot="card"]) {
-  --control: color-mix(in srgb, var(--foreground) 6%, var(--card));
+  --control-edge: var(--border-strong, color-mix(in srgb, var(--foreground) 18%, transparent));
 }
 @utility bg-control {
   background-color: var(--control);

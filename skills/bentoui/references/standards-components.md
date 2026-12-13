@@ -78,6 +78,11 @@ Icons inside default sizes are 16px unless a `size-*` class is given. Mark icons
   - Track: `relative inline-flex rounded-full border border-(--control-edge) bg-control p-1 text-xs font-medium`.
   - Options: `relative rounded-full px-3.5 py-1.5`.
   - Thumb: a `motion.span` with `layoutId`, styled `absolute inset-0 rounded-full bg-inverted shadow-[0_4px_10px_-4px_rgba(0,0,0,0.4)]`. It uses spring stiffness 380 and damping 34, with duration 0 under reduced motion.
+- **Segmented control without a thumb** (2–4 views: "Assigned to me / Everyone", "This month / Last 30 days", "My tasks / Team"):
+  - Track: `inline-flex max-w-full gap-0.5 overflow-x-auto rounded-full border border-border bg-card p-1`.
+  - Option: `rounded-full px-3.5 py-1.5 text-sm font-medium text-foreground/75 hover:bg-muted pointer-coarse:min-h-11`.
+  - Chosen: `bg-primary text-primary-foreground` keyed off `aria-pressed`, `aria-selected` or `aria-current=page`. Never a white pill on a grey track: it disappears on a grey canvas.
+  - Define it once (`segGroup` / `segItem`) and reuse it; don't hand-roll per page.
 - **Small round icon button on a card** (`dashboard/dot-map.tsx`, `iconButton`): `flex size-8 items-center justify-center rounded-full bg-muted text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring`.
 - **"View all" chip** (`dashboard/shipping-analytics.tsx`): `rounded-full bg-muted px-3.5 py-1.5 text-xs font-semibold text-foreground`.
 
@@ -87,7 +92,7 @@ Icons inside default sizes are 16px unless a `size-*` class is given. Mark icons
 - `h-10 rounded-xl border border-(--control-edge) bg-control px-3.5 text-sm hover:border-border-strong`
 - Focus: `focus-visible:bg-card focus-visible:border-foreground/25 focus-visible:ring-[3px] focus-visible:ring-foreground/[0.06]`.
 - Invalid: `aria-invalid:border-destructive aria-invalid:bg-destructive/10 aria-invalid:ring-[3px] aria-invalid:ring-destructive/20`.
-- The rule is a grey control fill, a white fill on focus, and a near-invisible neutral ring. Never use a teal ring.
+- The rule is a **white** fill (`--control: var(--card)`) with a visible `--border-strong` edge, and a soft brand ring on focus. A grey fill made fields look disabled and was rejected. Never use a teal ring when the brand is another colour.
 
 **InputGroup** (`components/ui/input-group.tsx`) uses the same neutral focus ring (`ring-foreground/[0.06]`). Its resting shell is still `rounded-lg border-input bg-card`; see leftovers.
 

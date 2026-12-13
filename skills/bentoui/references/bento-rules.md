@@ -7,12 +7,13 @@ The full spec is `bento-prompt-v2.json` in this folder. Read the sections a fix 
 - **Satoshi everywhere.** Loaded from Fontshare in the root layout:
   `https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap`. `--font-ui` starts with `"Satoshi"`.
   - No component sets its own `font-family`. That covers inputs, tables, chart SVG text, dialogs, popovers, toasts, the editor and date pickers.
-  - Weights: 400 for text; 500 for titles, labels and emphasis; 700 only for tiny chips. Never 300 or lighter.
+  - Weights: **500 (medium) is the body weight** for UI text: nav, lists, table cells, labels, captions, small text. ClickUp-style; Satoshi at 400 reads too light at 12–14px. 700 for names and tiny chips. 400 only for long paragraphs. Never 300 or lighter.
 - **Tokens only.** Use semantic CSS variables or Tailwind token classes (`bg-card`, `text-muted-foreground`, `border-border`, `bg-inverted`). No raw hex in components.
 
 ## Look
 - **Canvas.** The light canvas is `#F4F4F6` with white tiles. The sidebar, header and main panel are separate tiles: the main area is the `.bento-canvas` panel, 28px radius at sm and 32px at lg.
 - **Action colour.** Primary buttons and the active nav item are inverted `#171717` pills. Teal `#0B7A71` is for links, focus rings and chart-1.
+  - **Brand-coloured variant.** When the user names a brand colour (e.g. "use orange, must"), it replaces inverted for primary buttons, the active nav item, selected segments, switches and the focus ring. Pick the shade that gives white text 4.5:1 or more (orange: `#cc4a06` primary, `#ea580c` ring, `#f97316` brand/chart-1, `#fff1e6` accent with `#a83c05` text). Keep inverted `#171717` for secondary "dark" buttons. Status colours (success, warning, danger) stay as they are.
 - **Radii (as shipped in the reference app):**
 
   | Element | Radius |
@@ -24,7 +25,7 @@ The full spec is `bento-prompt-v2.json` in this folder. Read the sections a fix 
   | Buttons, nav items, chips, search, toolbar buttons | pill |
 
 - **Separation.** Tiles are set apart by the canvas colour and the gap between them (`--page-gap`), not by heavy shadows. Cards use a hairline `border-black/[0.04]` and the card shadow token `0 1px 2px rgba(0,0,0,.04)`.
-- **Warm wash.** A very light amber glow rises from the bottom (bottom to top only):
+- **Warm wash (optional).** A very light amber glow rises from the bottom (bottom to top only). Leave it off when the brand colour is already warm (orange, amber, red) or the user asks for no gradient:
   - Where: the dashboard canvas (`.dash-warm`), the sidebar (expanded and collapsed) and dashboard chart cards. Dark mode uses about half to two thirds of the light alpha.
   - Never behind tables or forms.
 - **Icons.** Hugeicons only (`@hugeicons/react` and `@hugeicons/core-free-icons`), stroke style, one weight in both the collapsed and expanded sidebar.
@@ -66,6 +67,18 @@ The full spec is `bento-prompt-v2.json` in this folder. Read the sections a fix 
 - **Layout units.** Use `dvh` and safe-area insets. Long names, emails, SKUs and IDs wrap or truncate with a tooltip; nothing overlaps.
 
 ## What the reviewer rejected before (don't repeat)
+- **Low-visibility states** (EMS restyle, orange brand):
+  - a selected segment shown as a white pill on a light grey track, or a pale outline on white: the user can't tell which option is on. The chosen option is a **solid brand pill** (`bg-primary text-primary-foreground`) on a white track with a hairline border;
+  - grey-filled inputs, search pills and selects: they read as disabled. Fields are **white** (`bg-card`) with a visible border (`--border-strong`, about #d4d4d8), everywhere;
+  - toggles in a second colour (green "on" next to an orange brand). Switches, checkboxes and radios use `--primary`;
+  - sidebar text at 400 weight and 60% opacity: too light. Nav labels 500, 85% foreground; section headings bold uppercase;
+  - the signed-in name squeezed to 10rem in the header. Give it about 13rem, truncate with a `title`, and keep the role on its own line.
+- **Shell duplication** (EMS restyle):
+  - the company / workspace block repeated at the top of the sidebar when the header already shows it, plus a "MENU" row: dead space. Show the workspace switcher only when there is more than one workspace;
+  - the header brand swapping to the tenant's name. The header always shows the **product** mark and name (e.g. logo + "EMS / Employee management system");
+  - the collapse toggle in the header. It belongs **in the sidebar**, pinned to its bottom edge, labelled "Collapse sidebar" (icon only in the rail);
+  - two back controls on one page (a shell back arrow plus the page's own back link). Keep one: the breadcrumb on desktop, the header back button on phones;
+  - an orange gradient or glow behind the shell when the brand is orange.
 - **Looks "too AI":**
   - gradients everywhere, glowing borders, emoji;
   - oversized cards and hero blocks;

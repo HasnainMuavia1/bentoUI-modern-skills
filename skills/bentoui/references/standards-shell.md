@@ -198,7 +198,7 @@ This is `surfaceCard` in `src/lib/ui/surface.ts` and `card` in `src/components/d
   - It carries `#app-sidebar` (the warm rail wash).
 - **No top dead space.** On desktop the brand is in the header, so the nav starts straight away (`px-3 py-4 space-y-5`). The workspace block (logo tile `size-11 rounded-full bg-white ring-1 ring-sidebar-border` with the `<Wordmark compact/>`, workspace name `text-[0.95rem] font-semibold` and store name `text-xs`) is `lg:hidden`, so it shows only in the phone drawer.
 - **Section headings.** Uppercase headings (recipe in §2) sit in a `min-h-9` row. Sections after the first are split by `border-t border-sidebar-border/80 pt-4`.
-- **Collapse toggle.** It sits on the **first heading row** (`SidebarToggle`: `size-8 rounded-full text-sidebar-foreground/60`, « or » glyph at 18px, `hidden lg:flex`). When collapsed it heads the rail in its own `pt-3` row.
+- **Collapse toggle.** Preferred (EMS restyle): pinned to the **bottom** of the sidebar tile, a full-width nav-style row (`h-10 rounded-full px-3.5 text-md font-medium`, icon 18px, label "Collapse sidebar", icon only in the rail with a right-side tooltip). Never in the header. Older layout: it sits on the **first heading row** (`SidebarToggle`: `size-8 rounded-full text-sidebar-foreground/60`, « or » glyph at 18px, `hidden lg:flex`). When collapsed it heads the rail in its own `pt-3` row.
 - **Active item.** The inverted pill (`pillActive`):
 
   ```
