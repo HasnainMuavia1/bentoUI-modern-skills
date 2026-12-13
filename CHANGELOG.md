@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 · 2026-12-13
+
+Charts are now part of the restyle, with code to do it.
+
+- `assets/bento-charts.tsx`: dependency-free React + SVG bento charts (bars, lines, donut, breakdown, rank list, status breakdown, segment meter, tick gauge, progress ring, progress bar, sparkline, legend). Type-checked against a real Next.js 16 + Tailwind v4 app.
+- Section 13 opens with "charts are part of every restyle", a search command to find every chart, and a 15-point bento chart checklist: pill columns on hatched tracks, one brand highlight with glow, average line, lines on the same track grammar, inverted tooltips, thick rounded donuts with real gaps, rank lists, status breakdowns, tick gauges, small marks, motion.
+- Responsive chart rules (390 / 768 / 1440): measured pixels, colliding labels hidden, tooltips flipped and clamped (with the `calc(-100%)` placement bug called out), wider gutter for the Avg pill.
+- "Rejected before": charts left in the old style.
+- `bg-hatch` also gets a faint base fill.
+
 ## 1.1.0 · 2026-12-13
 
 Lessons from restyling a large app (98 pages) with an orange brand.

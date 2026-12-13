@@ -90,6 +90,7 @@ The full spec is `bento-prompt-v2.json` in this folder. Read the sections a fix 
   - sidebar, header and content blended into one surface;
   - dead space above the sidebar logo.
 - **Charts and controls:**
+  - **charts left in the old style** while everything around them was restyled: square bars on a plain grid, thin donuts, grey progress bars, white tooltips. Charts are restyled in the same run (standards-components §13 checklist, `assets/bento-charts.tsx`);
   - charts too big, or all the same shape;
   - tiny arrows where clear centred controls are needed.
 - **Icons, logos, editor:**

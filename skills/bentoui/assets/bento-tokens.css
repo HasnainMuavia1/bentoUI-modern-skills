@@ -463,6 +463,7 @@ svg.lucide {
     color-mix(in srgb, var(--foreground) 10%, transparent) 0 1.5px,
     transparent 1.5px 6px
   );
+  background-color: color-mix(in srgb, var(--foreground) 3%, transparent);
 }
 
 /* ---- 8. Bento canvas and soft controls -------------------------------------------------------------------------------

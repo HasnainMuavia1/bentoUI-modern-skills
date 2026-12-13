@@ -453,6 +453,33 @@ Source: `components/ui/rich-text.tsx` (TipTap).
 
 ## 13. Charts
 
+**Charts are part of every restyle, not optional.** A page whose tiles are bento but whose charts keep the old look
+(thin lines on a plain grid, square bars, thin donuts, grey progress bars, light tooltips) is **not done**. Before the
+loop, find every chart component (`rg -l "recharts|echarts|chart.js|<svg|Donut|Gauge|Sparkline|TrendChart" src`) and
+restyle each to the recipes below, starting with the shared ones.
+
+**Drop-in implementation.** `assets/bento-charts.tsx` is a dependency-free React + SVG set that matches these recipes
+(TrendChart bars/line, Donut, DonutBreakdown, RankList, SegmentBar, SegmentMeter, Gauge, Legend). Copy it in, or keep the
+project's chart API and restyle the internals to the same look: change visuals only, keep props and data.
+
+**Bento chart checklist** (each item was missing in a restyle and had to be fixed after):
+- **Columns are pills on a hatched track.** Each period gets a full-height `rounded-full` hatched track; the bar inside is a pill (`rx = min(w/2, h/2)`, so a tiny value is a short pill, never a stretched oval). Columns are at most ~30px wide with air between them.
+- **One series: dark columns, one brand highlight.** Columns are `foreground` at ~86%; the focused column (the peak by default, the hovered one on hover) is `--primary` with a soft drop-shadow glow, and a small inverted value pill sits above it. Several series: grouped pills in series colours, others dim to 40% on hover.
+- **Average line.** One series → a dashed `foreground/40` line with an inverted `Avg …` pill in the left axis gutter; hide the tick label it would cover.
+- **Lines follow the same grammar as bars.** Every period gets the same hatched pill track as a column; the focused one (latest by default, hovered on hover) is tinted `color-mix(primary 12%)`. Over it: a smooth line (Catmull-Rom clamped to the plot), 2.75px for series 1, a faint top-down area fill (20% → 0), and a haloed dot (r 10 at 16% + r 4.5 with a card-coloured stroke) on the focused point. One series shows an inverted value pill above it. No dot on every point, no plain-grid line charts.
+- **Grid and axes.** Hairline dashed grid (`foreground` 12%, dash `2 5`), solid baseline, axis and legend text 12px+ in Satoshi medium; the focused x label turns bold foreground.
+- **Tooltips are inverted cards**: `rounded-xl bg-inverted text-inverted-foreground px-3 py-2 text-xs shadow-dropdown`, bold title, rows of dot · label · bold tabular value.
+- **Donuts are thick** (hole ≈ 0.66) with **rounded segment ends and real gaps** (shorten each dash by the stroke so round caps don't eat the gap; slices too small for caps stay square), on a hatched track, with a bold centre figure. Legends use round dots and a `rounded-full bg-muted` % chip.
+- **Rank lists**: round rank marks (`size-7 rounded-full`, the leader `bg-primary` with a glow, others `bg-muted`), pill bars on `h-2 bg-hatch` tracks, leader in brand, others dark. No gradient bars.
+- **Status breakdowns**: a strip of separate rounded pieces (`h-2.5 gap-1`, `flex-grow` by value, min width so small parts stay visible), then rows of dot · label · count · % · 12-pill `SegmentMeter` with hatched empties.
+- **Single-% headlines**: a big bold figure over a tick gauge (thin `max-w-[5px] rounded-full` ticks filled amber → brand), not a thin half ring.
+- **Every kind, one look.** Small marks follow the same rules: completion rings are thick (≈11% of size) with a round cap on a faint track; progress bars are `h-2` pill fills on `bg-hatch` (never a thin grey bar); sparklines are a 2.5px line over a faint area with one haloed end dot (an HTML dot, so it stays round when the SVG stretches); small donuts reuse the big Donut. If a project has two chart files (e.g. a finance set), point one at the other instead of keeping two looks.
+- **Responsive, checked at 390, 768 and 1440.** Draw in measured pixels (ResizeObserver), never a stretched viewBox for text. X labels thin out from the latest point and a label is hidden when it would touch the focused one. Tooltips flip left past 60% of the width, are positioned with `transform: translateX(calc(-100% - 14px))` (not `calc(… - 100%)` in `left`, which uses the chart's width and throws the card off screen) and get a `maxWidth` so they stay inside. The Avg pill widens the axis gutter. Multi-series charts show no tooltip until hover. Donut + legend wraps under itself on phones; status rows keep the meter flexible.
+- **Empty state** sits in a pill over the plot ("No check-ins in the last 14 days"), the grid stays.
+- **Motion**: bars grow from the axis, lines draw left to right, donuts turn in, bars in lists scale from the left; all off under `prefers-reduced-motion`.
+- Verify with sample data: a dashboard with all zeros shows none of this. Render a throwaway page with sample numbers, screenshot it, then delete it.
+
+
 The dashboard charts in `components/dashboard/bento-charts.tsx` and `shipping-analytics.tsx` are now **plain elements, not a chart library**. They match the cards around them and load instantly.
 - ECharts ("evilcharts", `components/evilcharts/`) is still in the repo. Only its `ChartConfig` type is imported by the dashboard.
 - Recharts survives in `components/ui/chart.tsx` and `components/inventory/product-activity.tsx`.

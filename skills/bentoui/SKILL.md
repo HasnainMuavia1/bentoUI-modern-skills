@@ -21,6 +21,7 @@ The bento theme is not a mood board. It is the system shipped in a production Ne
 | `references/bento-prompt-v2.json` | The full spec (the enhanced JSON prompt) | For any rule not covered above |
 
 **Start from the shipped tokens instead of re-inventing them:**
+- `assets/bento-charts.tsx`: drop-in bento charts (bars, lines, donuts, rank lists, status breakdowns, gauges, rings, progress bars, sparklines), responsive and dependency-free.
 - `assets/bento-tokens.css`: drop-in Tailwind v4 tokens (Satoshi, light and dark palette, inverted pill, radii, shadows, motion, spacing, bento canvas, soft controls, warm wash, legibility floor, 44px touch areas, dashboard scaling). Copy it in after `@import "tailwindcss"`. Load Satoshi with the Fontshare `<link>` in the root layout, not an `@import` inside this file.
 - The component recipes in `references/standards-components.md` (data table, dialogs, forms, charts and so on) are the reference implementation: build or restyle each component to that recipe. When a project has its own version, restyle it to match; don't swap it out wholesale if that would change behaviour.
 - **Logos:** any brand, provider, marketplace or payment name is shown with its real logo, never as plain text. Keep logos in `public/logos/` as webp, record where each came from in `public/logos/SOURCES.md`, and use only logos the project is allowed to use.
@@ -47,8 +48,9 @@ The bento theme is not a mood board. It is the system shipped in a production Ne
    - It lists every `page.tsx` (Next.js) or route file (React Router), not just what the menu shows.
    - It keeps earlier statuses, so re-running `init` after a break resumes the run.
    - Add `.bentoui/` to the app's `.gitignore` if `init` says so.
-3. **Confirm Satoshi is wired in.** The root layout must link the Fontshare stylesheet, and `--font-ui` must start with `"Satoshi"`. Fix this first if either is missing.
-4. **Start the app.** Use the dev server (for example `pnpm dev`, or `docker compose up -d`; use the project's local seed account). Open it in a browser you can drive (in Claude Code: the built-in browser pane or Claude in Chrome; in other agents: their browser or Playwright MCP), since it is a localhost page. Sign in with the local seed account only, never a production credential.
+3. **List every chart.** Run `rg -l "recharts|echarts|chart.js|<svg|Donut|Gauge|Sparkline|Chart" src` and restyle the shared chart components to `references/standards-components.md` §13 before the page loop (or copy `assets/bento-charts.tsx`). Charts are part of "done" on every page that shows one; verify them with sample numbers at 390, 768 and 1440, since local data is often all zeros.
+4. **Confirm Satoshi is wired in.** The root layout must link the Fontshare stylesheet, and `--font-ui` must start with `"Satoshi"`. Fix this first if either is missing.
+5. **Start the app.** Use the dev server (for example `pnpm dev`, or `docker compose up -d`; use the project's local seed account). Open it in a browser you can drive (in Claude Code: the built-in browser pane or Claude in Chrome; in other agents: their browser or Playwright MCP), since it is a localhost page. Sign in with the local seed account only, never a production credential.
 
 ## 2. The loop: repeat until `next` prints ALL PAGES DONE
 
