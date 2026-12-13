@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2
+
+- AI assistant mark animated everywhere from the shared `Icon` (breathing ring, orbiting orb, thinking arc, glow); typing greeting with a brand caret.
+
 ## 1.3.1
 
 - Landing pages: every section kept and built from bento tiles (pill header, hero tile, heading tiles, mixed-span feature grid with one accent tile, pricing tiles, dark CTA tile, footer tile). New rule against grey section bands.
