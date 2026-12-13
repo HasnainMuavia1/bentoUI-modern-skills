@@ -671,6 +671,12 @@ Two densities, shared by buttons, inputs, selects and search fields (design syst
 - **Forms and panels: 40px** (`h-10`; `btn` md is `min-h-10`). A button beside a field in a side panel (New chat + Search chats) has the same 40px.
 - **Toolbars: 36px** for search fields, selects, filter pills, segmented tracks (`h-9 p-0.5`, items `h-full`) and small buttons; `pointer-coarse:h-11/h-12` on touch. Replace hand-sized `cx(input, "h-8 …")` with the shared small recipe.
 
+## 18c. Disabled, tabs and filter rows
+
+- **Disabled:** solid neutral, not opacity. `btn` primary/secondary/dark/danger add `disabled:bg-muted disabled:text-muted-foreground`; ghost adds `disabled:bg-muted/60 disabled:text-muted-foreground`. Global CSS: `button[role=switch]:disabled` grey (`color-mix(var(--foreground) 16%, var(--card))`, 42% when on); `input[type=checkbox|radio]:disabled { accent-color: #a1a1aa }`. A disabled group greys its text (`text-muted-foreground`), never `opacity-60` on the whole block.
+- **Page tabs** (`Tabs`): white pill track `w-fit rounded-full border-black/[0.06] bg-card p-1 shadow-xs`, items `h-9 px-4 font-medium text-foreground/70`, open tab `bg-primary text-primary-foreground font-bold` with a soft shadow. Horizontal scroll on phones.
+- **Filter rows:** only filter pills (`SelectFilter`, `DateRangeFilter`, `MonthFilter`, async person pill) and segmented controls. Search `rg '<Select className="h-[89]' -g '*.tsx'` and `rg 'cx\(select, "h-9 w-' -g '*.tsx'` in page toolbars and convert them.
+
 ## 19. Consistency sweep (run it on every loop, no need to ask)
 
 After the shell and shared components are restyled, run these searches over `src` and fix every hit in the shared recipe first. They are the leftovers that make an app look half-restyled. Each line: what to search, what it should become.
@@ -693,6 +699,8 @@ After the shell and shared components are restyled, run these searches over `src
 | `rg "rounded-lg border (border-border )?p-" -g '*.tsx'` | inner panels `rounded-2xl`, tiles `rounded-[1.75rem]` |
 | `rg "<kbd className=\"rounded " -g '*.tsx'` | `rounded-md` key caps |
 | `rg "\"✓\"\|>✓<\|● " -g '*.tsx'` | icons from the icon set, not text glyphs |
+| `rg "disabled:opacity-50\|&& \"opacity-60\"" -g '*.tsx' -g '*.ts'` | solid neutral disabled states (§18c) |
+| `rg "border-input bg-background" -g '*.tsx'` | white fields `border-(--control-edge) bg-card` |
 | `rg "font-normal" src/components/styles.ts` | filter pills and controls `font-medium text-foreground` on a white bordered pill, so filters are visible |
 
 Count the hits before and after and report both. A recipe that is copied by hand in many files (`cx(input, "h-8 …")`, a hand-made switch) becomes a shared size variant or component.

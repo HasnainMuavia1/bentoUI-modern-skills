@@ -17,6 +17,7 @@ Hierarchy, workspace pages and a consistency sweep the loop runs on its own.
 - Collapse toggle moves to the **top** of the sidebar; a current panel icon replaces the old glyph; rail icons 22px, stroke 2.1, brand colour, centred; the assistant icon is always brand-coloured with a reduced-motion-safe "thinking" animation.
 - Fill-the-viewport as a global shell rule (`app-main` last tile grows) plus `page-not-filling-viewport` in the audit.
 - Kanban columns and chat panes are white tiles; one 36px toolbar control height; title and icon actions on one row.
+- Disabled states are solid neutrals (no faded brand); page tabs are a white pill track with a solid brand active tab; filter rows use filter pills only; fields and inner panels inside tiles are white.
 - `main` is protected: changes land through pull requests.
 
 ## 1.2.0 · 2026-12-13
