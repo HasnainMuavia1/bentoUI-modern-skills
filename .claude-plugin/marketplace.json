@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Modern bento UI skills for Claude Code.",
-    "version": "1.3.1"
+    "version": "1.3.3"
   },
   "plugins": [
     {
       "name": "bentoui",
       "source": "./",
       "description": "Bento design system + responsive page-by-page audit loop (Satoshi, bento tiles, inverted pills, real logos, compact charts).",
-      "version": "1.3.1",
+      "version": "1.3.3",
       "author": { "name": "Hasnain Muavia" },
       "license": "MIT",
       "keywords": ["bento", "design-system", "responsive", "tailwind", "satoshi"],
